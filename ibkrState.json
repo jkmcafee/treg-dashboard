@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "IBKR",
-    "lastUpdated": "2026-11-25T09:47:39.485728"
+    "lastUpdated": "2026-12-02T18:21:05.984323"
   },
   "accounts": {
     "IBKR Paper": {
@@ -9,17 +9,17 @@
       "label": "IBKR Paper",
       "broker": "IBKR",
       "environment": "PAPER",
-      "Balance": 221521.28,
-      "Cash": 1696.51,
+      "Balance": 228655.02,
+      "Cash": 1999.92,
       "allocations": {
-        "SPY": 57.34626408020767,
+        "SPY": 58.81021870151129,
         "SPXL": 0.0,
-        "SHV": 41.93213320434335
+        "SHV": 40.51011947986362
       },
       "tradePlan": {
         "SPY": {
           "action": "BUY",
-          "quantity": 8.0
+          "quantity": 3.0
         },
         "SPXL": {
           "action": "HOLD",
@@ -27,7 +27,7 @@
         },
         "SHV": {
           "action": "SELL",
-          "quantity": 39.0
+          "quantity": 11.0
         }
       },
       "rebalanceRequired": true,
@@ -38,17 +38,17 @@
       },
       "StartingCash": 183487.0,
       "StartDate": "2026-04-01",
-      "ModelAccountValue": 221521.28,
-      "Profit": 38034.28,
-      "Return": 20.728596576324207,
-      "StrategyReturn": 20.728596576324207,
-      "SPYReturn": 7.093106839945773,
+      "ModelAccountValue": 228655.02,
+      "Profit": 45168.01999999999,
+      "Return": 24.616468741654714,
+      "StrategyReturn": 24.616468741654714,
+      "SPYReturn": 13.332968834814963,
       "ScaledStartDate": "2000-01-01",
       "ScaledStartingCash": 1e-05,
-      "ScaledProfit": 38034.28001,
-      "ScaledReturn": 380342800100.0,
-      "SP500Return": 668.2139276229827,
-      "ReturnVsSP500": 380342799431.7861,
+      "ScaledProfit": 45168.02000999999,
+      "ScaledReturn": 451680200099.9999,
+      "SP500Return": 712.7646299991028,
+      "ReturnVsSP500": 451680199387.2352,
       "WinRate": 0.0
     },
     "TReg Live": {
@@ -56,17 +56,17 @@
       "label": "TReg Live",
       "broker": "IBKR",
       "environment": "LIVE",
-      "Balance": 140341.99,
+      "Balance": 144865.57,
       "Cash": 485.3,
       "allocations": {
-        "SPY": 57.69252585572394,
+        "SPY": 59.1636496517297,
         "SPXL": 0.0,
-        "SHV": 41.97627960838456
+        "SHV": 40.55162392330149
       },
       "tradePlan": {
         "SPY": {
           "action": "BUY",
-          "quantity": 4.0
+          "quantity": 1.0
         },
         "SPXL": {
           "action": "HOLD",
@@ -74,7 +74,7 @@
         },
         "SHV": {
           "action": "SELL",
-          "quantity": 26.0
+          "quantity": 8.0
         }
       },
       "rebalanceRequired": true,
@@ -85,17 +85,17 @@
       },
       "StartingCash": 112994.35,
       "StartDate": "2026-04-01",
-      "ModelAccountValue": 140341.99,
-      "Profit": 27347.639999999985,
-      "Return": 24.20266146050664,
-      "StrategyReturn": 24.20266146050664,
-      "SPYReturn": 7.111512766841477,
+      "ModelAccountValue": 144865.57,
+      "Profit": 31871.22,
+      "Return": 28.206029770515073,
+      "StrategyReturn": 28.206029770515073,
+      "SPYReturn": 13.332968834814963,
       "ScaledStartDate": "2026-04-01",
       "ScaledStartingCash": 112994.35,
-      "ScaledProfit": 64353.289999999986,
-      "ScaledReturn": 56.95266179238164,
-      "SP500Return": 7.111512766841477,
-      "ReturnVsSP500": 49.84114902554016,
+      "ScaledProfit": 68876.87,
+      "ScaledReturn": 60.956030102390066,
+      "SP500Return": 13.332968834814963,
+      "ReturnVsSP500": 47.6230612675751,
       "WinRate": 100.0
     },
     "UNKNOWN": {
