@@ -4,9 +4,9 @@
   "riskOn": false,
   "lastRiskOn": false,
   "signalChange": false,
-  "ratio": "0.9582",
+  "ratio": "0.9590",
   "ratioMA": "1.0076",
-  "ratioDelta": "-0.0494",
+  "ratioDelta": "-0.0486",
   "perfStartDate": "2025-01-03",
   "perfSpy": -100,
   "perfSpxl": 5679.6,
@@ -30,7 +30,7 @@
     "SHV": "0.40"
   },
   "regimeDays": 31,
-  "regimeGain": -0.03292457949287775,
+  "regimeGain": -0.03280778529543715,
   "performance": {
     "meta": {
       "strategyName": "TReg",
@@ -41,15 +41,15 @@
       "startDate": "2025-12-07",
       "endDate": "2026-12-07",
       "periodYears": "1.00",
-      "lastUpdated": "2026-12-07T15:45:03.767061"
+      "lastUpdated": "2026-12-07T15:48:03.663004"
     },
     "current": {
-      "totalReturnPct": "23.23",
-      "cagrPct": "23.32",
+      "totalReturnPct": "23.25",
+      "cagrPct": "23.34",
       "maxDrawdownPct": "-9.60",
       "sharpe": "1.48",
       "mar": "2.43",
-      "sortino": "2.51",
+      "sortino": "2.52",
       "ulcer": "3.17",
       "upi": "6.32"
     },
@@ -65,14 +65,14 @@
         "upi": "1.18"
       },
       "SPXL": {
-        "totalReturnPct": "2.00",
-        "cagrPct": "2.01",
+        "totalReturnPct": "2.20",
+        "cagrPct": "2.21",
         "maxDrawdownPct": "-32.92",
         "sharpe": "0.27",
-        "mar": "0.06",
-        "sortino": "0.38",
+        "mar": "0.07",
+        "sortino": "0.39",
         "ulcer": "9.25",
-        "upi": "-0.14"
+        "upi": "-0.12"
       },
       "SHV": {
         "totalReturnPct": "3.26",
@@ -91,12 +91,12 @@
   "regimeSignalDate": "2026-10-22",
   "regimePeak": 0.006781062398547144,
   "regimePeakLimit": 0.0,
-  "regimePeakCapture": -4.8553718514567725,
+  "regimePeakCapture": -4.838148267514288,
   "regimeMaxDD": -0.06367981133464118,
   "riskOnPPCurrent": 287.55,
   "riskOnPPEntry": 294.24,
   "riskOnPPStop": 272.5472649755271,
-  "regimeEstGain": -0.05450000000000001,
+  "regimeEstGain": -0.05430000000000001,
   "signal": "RiskOff",
   "signal_change": true,
   "signalRegimeChange": false,
