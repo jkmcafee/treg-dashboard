@@ -4,9 +4,9 @@
   "riskOn": false,
   "lastRiskOn": false,
   "signalChange": false,
-  "ratio": "0.9706",
+  "ratio": "0.9704",
   "ratioMA": "1.0051",
-  "ratioDelta": "-0.0345",
+  "ratioDelta": "-0.0347",
   "perfStartDate": "2025-01-03",
   "perfSpy": -100,
   "perfSpxl": 5679.6,
@@ -30,7 +30,7 @@
     "SHV": "0.40"
   },
   "regimeDays": 32,
-  "regimeGain": -0.029204352608876216,
+  "regimeGain": -0.02916564156144852,
   "performance": {
     "meta": {
       "strategyName": "TReg",
@@ -41,7 +41,7 @@
       "startDate": "2025-12-08",
       "endDate": "2026-12-08",
       "periodYears": "1.00",
-      "lastUpdated": "2026-12-08T15:45:03.464012"
+      "lastUpdated": "2026-12-08T15:48:03.291671"
     },
     "current": {
       "totalReturnPct": "23.71",
@@ -78,11 +78,11 @@
         "totalReturnPct": "3.27",
         "cagrPct": "3.27",
         "maxDrawdownPct": "-0.33",
-        "sharpe": "1587.55",
-        "mar": "10.02",
-        "sortino": "10.69",
+        "sharpe": "1587.52",
+        "mar": "10.03",
+        "sortino": "10.72",
         "ulcer": "0.04",
-        "upi": "0.73"
+        "upi": "0.74"
       }
     }
   },
@@ -91,7 +91,7 @@
   "regimeSignalDate": "2026-10-22",
   "regimePeak": 0.006781062398547144,
   "regimePeakLimit": 0.0,
-  "regimePeakCapture": -4.306751787910595,
+  "regimePeakCapture": -4.301043088424804,
   "regimeMaxDD": -0.06367981133464118,
   "riskOnPPCurrent": 287.55,
   "riskOnPPEntry": 294.24,
