@@ -4,9 +4,9 @@
   "riskOn": false,
   "lastRiskOn": false,
   "signalChange": false,
-  "ratio": "0.9047",
-  "ratioMA": "0.9700",
-  "ratioDelta": "-0.0654",
+  "ratio": "0.9018",
+  "ratioMA": "0.9699",
+  "ratioDelta": "-0.0681",
   "perfStartDate": "2025-01-03",
   "perfSpy": -100,
   "perfSpxl": 5679.6,
@@ -30,7 +30,7 @@
     "SHV": "0.40"
   },
   "regimeDays": 35,
-  "regimeGain": -0.04125152127844489,
+  "regimeGain": -0.04205374134232176,
   "performance": {
     "meta": {
       "strategyName": "TReg",
@@ -41,45 +41,45 @@
       "startDate": "2025-12-11",
       "endDate": "2026-12-11",
       "periodYears": "1.00",
-      "lastUpdated": "2026-12-11T14:45:03.426690"
+      "lastUpdated": "2026-12-11T15:45:03.803932"
     },
     "current": {
-      "totalReturnPct": "20.72",
-      "cagrPct": "20.74",
+      "totalReturnPct": "20.62",
+      "cagrPct": "20.64",
       "maxDrawdownPct": "-9.60",
       "sharpe": "1.33",
-      "mar": "2.16",
-      "sortino": "2.23",
+      "mar": "2.15",
+      "sortino": "2.22",
       "ulcer": "3.39",
-      "upi": "5.05"
+      "upi": "5.02"
     },
     "benchmarks": {
       "SPY": {
-        "totalReturnPct": "3.80",
-        "cagrPct": "3.80",
+        "totalReturnPct": "3.70",
+        "cagrPct": "3.70",
         "maxDrawdownPct": "-11.46",
-        "sharpe": "0.32",
-        "mar": "0.33",
-        "sortino": "0.45",
+        "sharpe": "0.31",
+        "mar": "0.32",
+        "sortino": "0.43",
         "ulcer": "2.96",
-        "upi": "0.06"
+        "upi": "0.03"
       },
       "SPXL": {
-        "totalReturnPct": "-6.10",
-        "cagrPct": "-6.10",
+        "totalReturnPct": "-6.50",
+        "cagrPct": "-6.50",
         "maxDrawdownPct": "-32.91",
-        "sharpe": "0.09",
-        "mar": "-0.19",
-        "sortino": "0.13",
-        "ulcer": "9.84",
-        "upi": "-0.99"
+        "sharpe": "0.08",
+        "mar": "-0.20",
+        "sortino": "0.12",
+        "ulcer": "9.85",
+        "upi": "-1.03"
       },
       "SHV": {
-        "totalReturnPct": "3.61",
+        "totalReturnPct": "3.62",
         "cagrPct": "3.62",
         "maxDrawdownPct": "-0.03",
-        "sharpe": "1567.16",
-        "mar": "132.85",
+        "sharpe": "1567.13",
+        "mar": "132.87",
         "sortino": "87.21",
         "ulcer": "0.00",
         "upi": "14.15"
@@ -91,12 +91,12 @@
   "regimeSignalDate": "2026-10-22",
   "regimePeak": 0.006781062398547144,
   "regimePeakLimit": 0.0,
-  "regimePeakCapture": -6.083341938762149,
+  "regimePeakCapture": -6.20164494450484,
   "regimeMaxDD": -0.06367981133464118,
   "riskOnPPCurrent": 275.05,
   "riskOnPPEntry": 281.45,
   "riskOnPPStop": 260.69566052123935,
-  "regimeEstGain": -0.0713,
+  "regimeEstGain": -0.0727,
   "signal": "RiskOff",
   "signal_change": true,
   "signalRegimeChange": false,
