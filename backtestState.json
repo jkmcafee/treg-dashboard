@@ -4,9 +4,9 @@
   "riskOn": true,
   "lastRiskOn": false,
   "signalChange": true,
-  "ratio": "0.9947",
+  "ratio": "0.9952",
   "ratioMA": "0.9774",
-  "ratioDelta": "0.0173",
+  "ratioDelta": "0.0178",
   "perfStartDate": "2025-01-03",
   "perfSpy": -100,
   "perfSpxl": 5679.6,
@@ -30,7 +30,7 @@
     "SHV": "0.40"
   },
   "regimeDays": 40,
-  "regimeGain": -0.026950680605962285,
+  "regimeGain": -0.02677641698765232,
   "performance": {
     "meta": {
       "strategyName": "TReg",
@@ -41,17 +41,17 @@
       "startDate": "2025-12-18",
       "endDate": "2026-12-18",
       "periodYears": "1.00",
-      "lastUpdated": "2026-12-18T14:45:03.848493"
+      "lastUpdated": "2026-12-18T15:45:03.910931"
     },
     "current": {
-      "totalReturnPct": "25.29",
-      "cagrPct": "25.31",
+      "totalReturnPct": "25.31",
+      "cagrPct": "25.33",
       "maxDrawdownPct": "-9.60",
-      "sharpe": "1.57",
+      "sharpe": "1.58",
       "mar": "2.64",
       "sortino": "2.68",
       "ulcer": "3.44",
-      "upi": "6.41"
+      "upi": "6.42"
     },
     "benchmarks": {
       "SPY": {
@@ -65,14 +65,14 @@
         "upi": "1.65"
       },
       "SPXL": {
-        "totalReturnPct": "8.00",
-        "cagrPct": "8.01",
+        "totalReturnPct": "8.10",
+        "cagrPct": "8.11",
         "maxDrawdownPct": "-35.15",
         "sharpe": "0.40",
         "mar": "0.23",
         "sortino": "0.57",
         "ulcer": "10.70",
-        "upi": "0.44"
+        "upi": "0.45"
       },
       "SHV": {
         "totalReturnPct": "3.26",
@@ -91,12 +91,12 @@
   "regimeSignalDate": "2026-10-22",
   "regimePeak": 0.006781062398547144,
   "regimePeakLimit": 0.0,
-  "regimePeakCapture": -3.9744038650546147,
+  "regimePeakCapture": -3.948705293345954,
   "regimeMaxDD": -0.06367981133464118,
   "riskOnPPCurrent": 275.05,
   "riskOnPPEntry": 281.45,
   "riskOnPPStop": 260.69566052123935,
-  "regimeEstGain": -0.044500000000000005,
+  "regimeEstGain": -0.0442,
   "signal": "RiskOn++",
   "signal_change": true,
   "signalRegimeChange": true,
