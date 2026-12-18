@@ -10,41 +10,60 @@ article{min-width:0}h2{font-size:19px;margin:20px 0 12px;overflow-wrap:anywhere}
 section{background:#0c1423;border:1px solid #20293a;border-radius:12px;padding:15px 16px;margin-bottom:8px}
 h3{color:#99aabe;font-size:13px;letter-spacing:.2px;margin-bottom:9px}
 .regimes{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
-.regimes.has-projection{grid-template-columns:repeat(2,minmax(0,1fr))}
-.regimes section{padding:14px 12px}.regimes p{font-size:12px;line-height:1.5}
+.regimes.has-projection{grid-template-columns:minmax(0,1fr);gap:0}
+.regimes section{padding:14px 12px;min-height:132px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.regimes section.has-trigger{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.regime-main{min-width:0}
+.regimes p{font-size:12px;line-height:1.5}
 .regimes b{font-size:20px;overflow-wrap:anywhere}
+.regime-heading{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.armed-badge{font-size:10px;font-weight:700;letter-spacing:.35px;border-radius:5px;padding:3px 6px;white-space:nowrap}
+.armed-badge.armed{color:#ffdf79;background:#453419;border:1px solid #80642d}
+.armed-badge.unarmed{color:#bdc7d7;background:#282a38;border:1px solid #515365}
+.trigger-row{padding-left:10px;border-left:1px solid #66404a;display:grid;gap:3px;text-align:right;min-width:0;align-self:start}
+.trigger-row span{display:block;color:#aebdd1;font-size:11px;line-height:1.3;margin-bottom:4px}
+.trigger-row .armed-badge{justify-self:end;margin:0;font-size:10px;line-height:1.2}
+.trigger-row .armed-badge.armed{color:#ffdf79}.trigger-row .armed-badge.unarmed{color:#bdc7d7}
+.trigger-row strong{font-size:18px;color:#6db4ff;font-variant-numeric:tabular-nums;display:block}
+.trigger-gap{display:flex;justify-content:flex-end;align-items:baseline;flex-wrap:wrap;gap:4px;text-align:right}
+.trigger-gap span{width:100%;margin-bottom:0}
+.trigger-gap strong{font-size:13px}
+.trigger-gap small{margin:1px 0 0;font-size:10px}
+.shared-quotes{grid-column:1/-1;margin-top:16px;margin-bottom:0}
+.tiles.quote-grid{grid-template-columns:repeat(var(--quote-columns,4),minmax(0,1fr))}
+.quote-grid strong{font-size:16px;font-variant-numeric:tabular-nums}
+@media(max-width:390px){.quote-grid strong{font-size:14px}}
 .regime-off b{color:#ff8585}.regime-turbo b{color:#6db4ff}.regime-normal b{color:#70dfa2}
 .Inactive b{color:#a0aec2}
-@media(max-width:390px){.regimes.has-projection{grid-template-columns:1fr;gap:0}}
 .regime-off{background:linear-gradient(#45232f,#1e111f);border-color:#995353}
 .regime-turbo{background:linear-gradient(#173453,#101c33);border-color:#497cb7}
 .regime-normal{background:linear-gradient(#183c2b,#102619);border-color:#427c5b}
 b{display:block;font-size:25px;color:white}p{color:#a0aec2;margin-top:6px}
-small,footer{display:block;color:#9bacbf;font-size:12px;margin:7px 0 1px}
+small{display:block;color:#9bacbf;font-size:12px;margin:7px 0 1px}
 .pair{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#a4b5cb;padding:5px 0}.pair strong{font-size:14px;color:#eef5ff;text-align:right}.tiles{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}.stats{max-width:262px}
 .allocation{grid-template-columns:repeat(auto-fit,minmax(min(88px,30%),1fr))}
 .tiles div{background:#060d1b;text-align:center;padding:10px 1px;border:1px solid #20293a;border-radius:10px;overflow-wrap:anywhere}
 .tiles span{display:block;font-size:11px;color:#a4b5cb;margin-bottom:6px}strong{font-size:18px}
 @media(max-width:380px){section{padding:13px 10px}.tiles{gap:4px}strong{font-size:16px}}
-</style><header><h1>Strategies</h1></header><main><article><h2>TReg</h2>
-<div class="regimes"><section class="regime-off"><h3>Regime</h3><b>RiskOff</b><p>Since 2026-10-22</p></section></div>
+</style><header><h1>Strategies</h1></header><main><section class="shared-quotes"><h3>Quotes</h3><div class="tiles quote-grid" style="--quote-columns:4"><div title="Intraday quote · 2026-12-18T10:07:00-05:00"><span>SPY</span><strong>$717.51</strong></div><div title="Intraday quote · 2026-12-18T10:07:00-05:00"><span>SPXL</span><strong>$212.55</strong></div><div title="Intraday quote · 2026-12-18T10:07:00-05:00"><span>QQQ</span><strong>$665.43</strong></div><div title="Intraday quote · 2026-12-18T10:07:00-05:00"><span>SHV</span><strong>$109.86</strong></div></div></section><article><h2>TReg</h2>
+<div class="regimes"><section class="regime-off has-trigger"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>RiskOff</b></div><p>Since 2026-10-22</p></div><div class="trigger-row"><span class="armed-badge armed">ARMED</span><div class="trigger-level" title="Estimated SPY price; actual signal is not guaranteed."><span>Turbo Trigger (SPY)</span><strong>$723.21</strong></div><div class="trigger-gap" title="Distance from latest intraday quote"><span>Distance</span><strong>+0.79%</strong><small>+$5.70</small></div></div></section></div>
 
-<section><h3>Last Updated</h3><time datetime="2026-12-17T15:43:38-05:00">2026-12-17 3:43 PM ET</time><small></small></section>
-<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>-3.41%</strong></div><div><span>Max DD</span><strong>-6.34%</strong></div><div><span>Trading Days</span><strong>40</strong></div></div><small>Includes partial session</small></section>
-<section><h3>Confirmed Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>60%</strong></div><div><span>SPXL</span><strong>0%</strong></div><div><span>SHV</span><strong>40%</strong></div></div></section>
-<footer>Data as of 2026-12-17 3:43 PM ET · ID</footer></article><article><h2>TReg Lite</h2>
-<div class="regimes"><section class="regime-normal"><h3>Regime</h3><b>RiskOn</b><p>Since 2026-12-15</p></section></div>
+<section><h3>Last Updated</h3><time datetime="2026-12-18T10:07:02-05:00" title="2026-12-18 10:06 AM ET · ID">2026-12-18 10:07 AM ET</time><small></small></section>
+<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>-3.54%</strong></div><div><span>Max DD</span><strong>-6.34%</strong></div><div><span>Trading Days</span><strong>41</strong></div></div><small>Includes partial session</small></section>
+<section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>60%</strong></div><div><span>SPXL</span><strong>0%</strong></div><div><span>SHV</span><strong>40%</strong></div></div></section>
+</article><article><h2>TReg Lite</h2>
+<div class="regimes"><section class="regime-normal"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>RiskOn</b></div><p>Since 2026-12-15</p></div></section></div>
 
-<section><h3>Last Updated</h3><time datetime="2026-12-17T15:43:47-05:00">2026-12-17 3:43 PM ET</time><small></small></section>
-<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+6.20%</strong></div><div><span>Max DD</span><strong>0.00%</strong></div><div><span>Trading Days</span><strong>3</strong></div></div><small>Includes partial session</small></section>
-<section><h3>Confirmed Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>QQQ</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
-<footer>Data as of 2026-12-17 3:43 PM ET · ID</footer></article><article><h2>TReg Early</h2>
-<div class="regimes"><section class="regime-turbo"><h3>Regime</h3><b>Turbo</b><p>Since 2026-11-23</p></section></div>
+<section><h3>Last Updated</h3><time datetime="2026-12-18T10:07:11-05:00" title="2026-12-18 10:07 AM ET · ID">2026-12-18 10:07 AM ET</time><small></small></section>
+<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+6.21%</strong></div><div><span>Max DD</span><strong>-0.29%</strong></div><div><span>Trading Days</span><strong>4</strong></div></div><small>Includes partial session</small></section>
+<section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>QQQ</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
+</article><article><h2>TReg Early</h2>
+<div class="regimes"><section class="regime-turbo"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>Turbo</b></div><p>Since 2026-11-23</p></div></section></div>
 
-<section><h3>Last Updated</h3><time datetime="2026-12-17T15:43:57-05:00">2026-12-17 3:43 PM ET</time><small></small></section>
-<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>-3.96%</strong></div><div><span>Max DD</span><strong>-20.17%</strong></div><div><span>Trading Days</span><strong>18</strong></div></div><small>Includes partial session</small></section>
-<section><h3>Confirmed Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>SPXL</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
-<footer>Data as of 2026-12-17 3:43 PM ET · ID</footer></article></main>
+<section><h3>Last Updated</h3><time datetime="2026-12-18T10:07:22-05:00" title="2026-12-18 10:07 AM ET · ID">2026-12-18 10:07 AM ET</time><small></small></section>
+<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>-2.99%</strong></div><div><span>Max DD</span><strong>-20.17%</strong></div><div><span>Trading Days</span><strong>19</strong></div></div><small>Includes partial session</small></section>
+<section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>SPXL</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
+</article></main>
 <script>
 function age(){document.querySelectorAll('time').forEach(t=>{
 const m=Math.floor((Date.now()-Date.parse(t.dateTime))/60000);
