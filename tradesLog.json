@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "TurboRegime",
-    "lastUpdated": "2026-12-19T11:42:05+00:00",
+    "lastUpdated": "2026-12-19T11:46:49+00:00",
     "description": "Investor-facing regime transition log with cumulative performance."
   },
   "trades": [
@@ -954,49 +954,11 @@
       "portfolioSpyEnd": 726.71,
       "portfolioSpyReturn": 12.309152715294292,
       "portfolioRelativeReturn": 15.207090353496298,
-      "notes": "Sell Notes:  Strong recovery triggered turbo mode after 40 trading days in RiskOff",
+      "notes": "Sell Notes:  This trade illustrates TReg's ability to preserve capital during corrections.",
       "relativeSpyReturnPct": 2.3870125851793933,
       "cumulativeSpyReturnPct": 12.309152715294292,
       "cumulativeRelativeSpyReturnPct": 15.207090353496298,
       "backtestStartDate": "2026-10-22"
-    },
-    {
-      "tradeNumber": 26,
-      "regime": "RiskOn++",
-      "status": "Open",
-      "signalDate": "2026-12-18",
-      "tradeDate": "2026-12-18",
-      "performanceStartDate": "2026-12-21",
-      "performanceEndDate": "2026-12-18",
-      "allocation": {
-        "SPY": 0.0,
-        "SPXL": 1.0,
-        "SHV": 0.0
-      },
-      "spyStartPrice": 726.71,
-      "spyEndPrice": 726.71,
-      "spyReturnPct": 0.0,
-      "startValue": 144086.15,
-      "endValue": 144086.15,
-      "tradeProfit": 0.0,
-      "tradeReturnPct": 0.0,
-      "relativeReturnPct": 0.0,
-      "backtestReturnPct": 0.0,
-      "relativeBacktestReturnPct": 0.0,
-      "cumulativeBacktestReturnPct": 27.85,
-      "cumulativeRelativeBacktestReturnPct": -0.33,
-      "cumulativeValue": 144086.15,
-      "cumulativeProfit": 31091.79999999999,
-      "cumulativeReturnPct": 27.51624306879059,
-      "lastUpdate": "2026-12-18",
-      "portfolioSpyEnd": 726.71,
-      "portfolioSpyReturn": 12.309152715294292,
-      "portfolioRelativeReturn": 15.207090353496298,
-      "notes": "",
-      "relativeSpyReturnPct": 0.0,
-      "cumulativeSpyReturnPct": 12.309152715294292,
-      "cumulativeRelativeSpyReturnPct": 15.207090353496298,
-      "backtestStartDate": "2026-12-18"
     }
   ]
 }
