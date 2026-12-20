@@ -3,7 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TReg — Scenario Backtests Mockup</title>
+  <title>TReg — Scenario Backtests</title>
+  <meta name="description" content="TurboRegime historical scenario comparisons. Scenario performance and benchmark statistics are loaded dynamically from scenarios.json." />
+  <meta name="data-source" content="scenarios.json" />
+  <meta name="data-rendering" content="Dynamic JavaScript" />
+  <meta name="data-description" content="All scenario dates, descriptions, chart references, returns, CAGR, drawdowns and MAR ratios are loaded from scenarios.json. Static HTML contains no scenario performance values." />
+  <!--
+    Data source: scenarios.json (relative to this page).
+    For quantitative analysis, use the published JSON data or the rendered page
+    after the JavaScript has successfully loaded the data. The static HTML
+    contains placeholders only; a missing value is not a zero return.
+  -->
   <link rel="stylesheet" href="styles.css" />
   <style>
     * { box-sizing: border-box; }
@@ -370,7 +380,7 @@
           With the right strategy, timing matters far less. The scenarios below show how TurboRegime performs across different entry points and real-world conditions.
         </p>
         <p class="intro">
-          Below you can explore how TurboRegime performed across different scenarios including, best-case entries, worst-case timing, mid-cycle corrections, and fixed shock events.  As you can see, TReg performs well in all these scenarios by leveraging and capturing upside opportunities while providing downside protection.
+          Explore TurboRegime performance across a range of historical entry points, including best-case and worst-case timing, mid-cycle corrections, and fixed shock events. Compare both returns and drawdowns against SPY.
         </p>
       </div>
       </section>
@@ -382,12 +392,12 @@
     <section class="main-grid">
       <div class="panel chart-panel">
         <div class="chart-header">
-          <div class="chart-title" id="scenarioTitle">Worst Case Entry</div>
-          <div class="chart-range" id="scenarioRange">Dec 2021 → Apr 2026</div>
+          <div class="chart-title" id="scenarioTitle">Scenario</div>
+          <div class="chart-range" id="scenarioRange">—</div>
         </div>
 
         <div class="fake-chart">
-          <img id="scenarioChart" src="" alt="Scenario performance chart" />
+          <img id="scenarioChart" alt="Scenario performance chart" style="display:none" />
         </div>
 
         <div class="legend">
@@ -398,30 +408,30 @@
 
       <aside class="panel metrics-panel">
         <div class="scenario-copy">
-          <h2 id="scenarioCopyTitle">Starting near the peak</h2>
-          <p id="scenarioCopyText">This scenario tests what happens when an investor begins following the strategy at one of the most difficult recent entry points.</p>
+          <h2 id="scenarioCopyTitle">Scenario performance</h2>
+          <p id="scenarioCopyText" role="status">Loading scenario data…</p>
         </div>
 
         <div class="metrics">
           <div class="metric-card">
             <div class="metric-label">Total Return</div>
-            <div class="metric-value positive" id="returnValue">+128%</div>
-            <div class="metric-sub" id="returnSub">vs SPY +49%</div>
+            <div class="metric-value" id="returnValue">—</div>
+            <div class="metric-sub" id="returnSub">vs SPY —</div>
           </div>
           <div class="metric-card">
             <div class="metric-label">CAGR</div>
-            <div class="metric-value positive" id="cagrValue">21.4%</div>
-            <div class="metric-sub" id="cagrSub">vs SPY 9.6%</div>
+            <div class="metric-value" id="cagrValue">—</div>
+            <div class="metric-sub" id="cagrSub">vs SPY —</div>
           </div>
           <div class="metric-card">
             <div class="metric-label">Max Drawdown</div>
-            <div class="metric-value negative" id="maxddValue">-18.9%</div>
-            <div class="metric-sub" id="maxddSub">vs SPY -24.5%</div>
+            <div class="metric-value" id="maxddValue">—</div>
+            <div class="metric-sub" id="maxddSub">vs SPY —</div>
           </div>
           <div class="metric-card">
             <div class="metric-label">MAR</div>
-            <div class="metric-value" id="marValue">1.13</div>
-            <div class="metric-sub" id="marSub">vs SPY 0.39</div>
+            <div class="metric-value" id="marValue">—</div>
+            <div class="metric-sub" id="marSub">vs SPY —</div>
           </div>
         </div>
       </aside>
@@ -464,23 +474,35 @@
 
     function setText(id, value) {
       const el = document.getElementById(id);
-      if (el) el.textContent = value ?? "--";
+      if (el) el.textContent = value ?? "—";
+    }
+
+    function numericValue(value) {
+      if (typeof value !== "number" && typeof value !== "string") return null;
+      if (typeof value === "string" && !value.trim()) return null;
+      const n = Number(value);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function scenarioMetrics(scenario) {
+      const metrics = scenario.metrics || {};
+      return Object.fromEntries(Object.entries(metrics).map(([key, value]) => [key, numericValue(value)]));
     }
 
     function formatPct(value) {
-      if (value === null || value === undefined || Number.isNaN(Number(value))) return "--";
-      const n = Number(value);
+      const n = numericValue(value);
+      if (n === null) return "—";
       const sign = n > 0 ? "+" : "";
       return `${sign}${n.toFixed(1)}%`;
     }
 
     function formatNum(value) {
-      if (value === null || value === undefined || Number.isNaN(Number(value))) return "--";
-      return Number(value).toFixed(2);
+      const n = numericValue(value);
+      return n === null ? "—" : n.toFixed(2);
     }
 
     function shortDate(dateText) {
-      if (!dateText) return "--";
+      if (!dateText) return "—";
       const d = new Date(dateText + "T00:00:00");
       if (Number.isNaN(d.getTime())) return dateText;
       return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
@@ -529,12 +551,12 @@
 
     function addSectionRow(tbody, label, className) {
       const tr = document.createElement("tr");
-      tr.innerHTML = `<td colspan="8" class="section-divider ${className}">${label}</td>`;
+      tr.innerHTML = `<td colspan="10" class="section-divider ${className}">${label}</td>`;
       tbody.appendChild(tr);
     }
 
     function addScenarioRow(tbody, scenario) {
-      const m = scenario.metrics || {};
+      const m = scenarioMetrics(scenario);
       const tr = document.createElement("tr");
       tr.dataset.scenario = scenario.id;
       tr.style.cursor = "pointer";
@@ -549,11 +571,11 @@
 
       const retDeltaHtml = (retDelta != null && !isNaN(retDelta))
         ? `<span class="${retDelta > 0 ? 'positive' : (retDelta < 0 ? 'negative' : '')}">${(retDelta>0?'+':'')}${retDelta.toFixed(1)}</span>`
-        : '--';
+        : '—';
 
       const ddDeltaHtml = (ddDelta != null && !isNaN(ddDelta))
         ? `<span class="${ddDelta > 0 ? 'positive' : (ddDelta < 0 ? 'negative' : '')}">${(ddDelta>0?'+':'')}${ddDelta.toFixed(1)}</span>`
-        : '--';
+        : '—';
 
       tr.innerHTML = `
         <td>${displayTitle(scenario)}</td>
@@ -576,7 +598,7 @@
       if (!scenario) return;
 
       activeScenarioId = id;
-      const m = scenario.metrics || {};
+      const m = scenarioMetrics(scenario);
 
       document.querySelectorAll(".pill").forEach(p => {
         p.classList.toggle("active", p.dataset.scenario === id);
@@ -665,7 +687,9 @@
       setMetricColor("returnValue", m.tregReturnPct, m.spyReturnPct, true);
       setMetricColor("cagrValue", m.tregCagrPct, m.spyCagrPct, true);
 
-      // Drawdown handled separately above
+      // Drawdown is shown in red only when a valid negative value is available.
+      const ddEl = document.getElementById("maxddValue");
+      if (ddEl) ddEl.classList.toggle("negative", dd !== null && dd !== undefined && dd < 0);
 
       setMetricColor("marValue", m.tregMar, m.spyMar, true);
 
@@ -693,8 +717,41 @@
 
       const img = document.getElementById("scenarioChart");
       if (img) {
-        img.src = scenario.equityFile || "";
+        img.style.display = "none";
         img.alt = `${displayTitle(scenario)} performance chart`;
+        img.onload = () => { img.style.display = "block"; };
+        img.onerror = () => { img.style.display = "none"; };
+        if (scenario.equityFile) {
+          img.src = scenario.equityFile;
+          if (img.complete && img.naturalWidth > 0) img.style.display = "block";
+        } else {
+          img.removeAttribute("src");
+        }
+      }
+    }
+
+    function resetScenarioDisplay(message) {
+      scenarios = [];
+      activeScenarioId = null;
+      document.getElementById("scenarioSelector").innerHTML = "";
+      document.getElementById("scenarioTableBody").innerHTML = "";
+      setText("scenarioTitle", "Scenario");
+      setText("scenarioRange", "—");
+      setText("scenarioCopyTitle", "Scenario performance");
+      setText("scenarioCopyText", message);
+      for (const id of ["returnValue", "cagrValue", "maxddValue", "marValue"]) {
+        setText(id, "—");
+        document.getElementById(id)?.classList.remove("positive", "negative");
+      }
+      for (const id of ["returnSub", "cagrSub", "maxddSub", "marSub"]) {
+        setText(id, "vs SPY —");
+      }
+      const img = document.getElementById("scenarioChart");
+      if (img) {
+        img.onload = null;
+        img.onerror = null;
+        img.removeAttribute("src");
+        img.style.display = "none";
       }
     }
 
@@ -704,7 +761,13 @@
         if (!response.ok) throw new Error(`Unable to load ${SCENARIOS_JSON}`);
 
         const data = await response.json();
-        scenarios = (data.scenarios || []).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+        if (!Array.isArray(data.scenarios)) throw new Error("Invalid scenario data");
+        scenarios = data.scenarios.filter(s => s && typeof s === "object" && s.id != null)
+          .sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+        if (!scenarios.length) {
+          resetScenarioDisplay("No scenario data available.");
+          return;
+        }
 
         const lastUpdated = data.lastUpdated ? shortDate(data.lastUpdated.slice(0, 10)) : "--";
         setText("currentBacktestDate", scenarios[0]?.endDate ? shortDate(scenarios[0].endDate) : lastUpdated);
@@ -717,9 +780,7 @@
         }
       } catch (err) {
         console.error(err);
-        setText("scenarioTitle", "Unable to load scenarios");
-        setText("scenarioCopyTitle", "Check scenarios.json");
-        setText("scenarioCopyText", "Make sure scenarios.json is in the same folder as this page and that you are running through a local web server, not opening the file directly.");
+        resetScenarioDisplay("Unable to load scenario data. Please try again later.");
       }
     }
 
@@ -745,9 +806,9 @@ window.addEventListener("DOMContentLoaded", () => {
 });
 
   </script>
-</body>
-</html>
 
   <div class="disclaimer">
     <strong>Disclaimer:</strong> Jeff McAfee is not a registered investment adviser. TurboRegime is intended to provide insight into how Jeff trades and is not personalized investment advice. Past performance is not indicative of future results. Performance results shown on this website may include hypothetical or backtested results, which have inherent limitations and may differ materially from live trading. Trading involves risk of loss. Live results are being tracked beginning 4/1/2026.
   </div>
+</body>
+</html>
