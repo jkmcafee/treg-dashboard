@@ -4,6 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TurboRegime - Dashboard</title>
+<meta name="description" content="TurboRegime dashboard. Current regime, signals, allocations, trade statistics and chart references are dynamically loaded from the published state data.">
+<meta name="data-source" content="backtestState.json">
+<meta name="data-rendering" content="Dynamic JavaScript">
+<meta name="data-description" content="Current regime, pending signals, allocations, active trade statistics, notes, update timestamp, and charts are loaded from backtestState.json (or backtestState.JSON). Static markup contains placeholders and does not represent an active trading signal.">
+<!--
+  Dashboard data source: backtestState.json, with backtestState.JSON as an
+  alternate filename. The rendered dashboard is populated by JavaScript.
+  A regime change is shown only when the state explicitly indicates one.
+  Static placeholders and hidden conditional UI are not market data or signals.
+  For quantitative analysis, use the published state and its update timestamp.
+-->
 
 <link rel="stylesheet" href="styles.css">
 
@@ -338,7 +349,7 @@ h3 {
 
         <h3>Notes</h3>
 
-        <div id="notes" class="notes-text"></div>
+        <div id="notes" class="notes-text">—</div>
 
       </div>
 
@@ -352,53 +363,47 @@ h3 {
 
         <h3>Current Regime</h3>
 
-        <div id="regimeName" class="metric"></div>
+        <div id="regimeName" class="metric">—</div>
 
-        <div id="regimeMeta" class="sub"></div>
+        <div id="regimeMeta" class="sub">—</div>
 
         <div id="pendingTransition"
              class="pending-transition"
-             style="display:none;">
-
-          Pending transition detected
-
-        </div>
+             style="display:none;"></div>
 
       </div>
 
-<div id="signalCard" class="card signal-card">
+<div id="signalCard" class="card signal-card" style="display:none;">
 
   <h3>Signal Status</h3>
 
-  <div class="signal-title">
-    Regime Change Detected
-  </div>
+  <div id="signalTitle" class="signal-title"></div>
 
   <div class="signal-sub">
     Next Regime:
-    <span id="signalRegime">--</span>
+    <span id="signalRegime">—</span>
   </div>
 
   <div class="signal-sub">
     Detected:
-    <span id="signalDate">--</span>
+    <span id="signalDate">—</span>
   </div>
 
   <div class="signal-allocation-grid">
 
     <div class="trade-card">
       <div class="label">SPY</div>
-      <div id="signal_spy" class="value"></div>
+      <div id="signal_spy" class="value">—</div>
     </div>
 
     <div class="trade-card">
       <div class="label">SPXL</div>
-      <div id="signal_spxl" class="value"></div>
+      <div id="signal_spxl" class="value">—</div>
     </div>
 
     <div class="trade-card">
       <div class="label">SHV</div>
-      <div id="signal_shv" class="value"></div>
+      <div id="signal_shv" class="value">—</div>
     </div>
 
   </div>
@@ -409,7 +414,7 @@ h3 {
 
         <h3>Last Updated</h3>
 
-        <div id="updated"></div>
+        <div id="updated" role="status">Loading dashboard data…</div>
 
       </div>
 
@@ -421,27 +426,27 @@ h3 {
 
           <div class="trade-card">
             <div class="label">Return</div>
-            <div id="t_return" class="value"></div>
+            <div id="t_return" class="value">—</div>
           </div>
 
-          <div id="peakCard" class="trade-card">
+          <div id="peakCard" class="trade-card" style="display:none;">
             <div class="label">Peak</div>
-            <div id="t_peak" class="value"></div>
+            <div id="t_peak" class="value">—</div>
           </div>
 
-          <div id="captureCard" class="trade-card">
+          <div id="captureCard" class="trade-card" style="display:none;">
             <div class="label">Capture</div>
-            <div id="t_capture" class="value"></div>
+            <div id="t_capture" class="value">—</div>
           </div>
 
           <div class="trade-card">
             <div class="label">Max DD</div>
-            <div id="t_dd" class="value"></div>
+            <div id="t_dd" class="value">—</div>
           </div>
 
           <div class="trade-card">
             <div class="label">Trading Days</div>
-            <div id="t_days" class="value"></div>
+            <div id="t_days" class="value">—</div>
           </div>
 
         </div>
@@ -456,22 +461,22 @@ h3 {
 
           <div class="trade-card">
             <div class="label">SPY</div>
-            <div id="alloc_spy" class="value"></div>
+            <div id="alloc_spy" class="value">—</div>
           </div>
 
           <div class="trade-card">
             <div class="label">SPXL</div>
-            <div id="alloc_spxl" class="value"></div>
+            <div id="alloc_spxl" class="value">—</div>
           </div>
 
           <div class="trade-card">
             <div class="label">SHV</div>
-            <div id="alloc_shv" class="value"></div>
+            <div id="alloc_shv" class="value">—</div>
           </div>
 
         </div>
 
-        <div id="tradeLevels" class="trade-levels">
+        <div id="tradeLevels" class="trade-levels" style="display:none;">
 
           <h3>SPXL Trade Levels</h3>
 
@@ -481,7 +486,7 @@ h3 {
 
               <div class="label">Current Price</div>
 
-              <div id="riskpp_current" class="value"></div>
+              <div id="riskpp_current" class="value">—</div>
 
               <div id="riskpp_status"
                    class="trigger-status"></div>
@@ -492,7 +497,7 @@ h3 {
 
               <div class="label">Entry</div>
 
-              <div id="riskpp_entry" class="value"></div>
+              <div id="riskpp_entry" class="value">—</div>
 
             </div>
 
@@ -500,7 +505,7 @@ h3 {
 
               <div class="label">Watch Point</div>
 
-              <div id="riskpp_stop" class="value"></div>
+              <div id="riskpp_stop" class="value">—</div>
 
             </div>
 
@@ -542,35 +547,33 @@ function getRegimeClass(regime) {
   return "";
 }
 
-function formatPrice(v) {
-
-  if (
-    v === undefined ||
-    v === null ||
-    v === ""
-  ) return "--";
-
+function numericValue(v) {
+  if (typeof v !== "number" && typeof v !== "string") return null;
+  if (typeof v === "string" && !v.trim()) return null;
   const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
 
-  if (Number.isNaN(n)) return "--";
+function formatFraction(v, digits = 0) {
+  const n = numericValue(v);
+  return n === null ? "—" : (n * 100).toFixed(digits) + "%";
+}
 
-  return n.toFixed(2);
+function formatPrice(v) {
+  const n = numericValue(v);
+  return n === null ? "—" : n.toFixed(2);
 }
 
 function formatAllocation(v) {
-
-  const n = Number(v);
-
-  if (Number.isNaN(n)) return "--";
-
-  return (n * 100).toFixed(0) + "%";
+  return formatFraction(v);
 }
 
 function formatShortDate(v) {
 
-  if (!v) return "--";
+  if (!v) return "—";
 
   const d = new Date(v + "T00:00:00");
+  if (!Number.isFinite(d.getTime())) return "—";
 
   return d.toLocaleDateString("en-US", {
     month: "short",
@@ -581,27 +584,32 @@ function formatShortDate(v) {
 
 function render(x) {
 
-  const regime = (x.regime || "").trim();
+  if (!x || typeof x.regime !== "string" || !x.regime.trim()) {
+    throw new Error("Missing current regime");
+  }
+
+  const regime = x.regime.trim();
 
   const isTurbo = regime.includes("++");
 
   const regimeText = isTurbo
     ? 'RiskOn++ <span class="turbo">(Turbo Mode)</span>'
-    : regime || "--";
+    : null;
 
-  document.getElementById("regimeName").innerHTML =
-    regimeText;
+  const regimeName = document.getElementById("regimeName");
+  if (isTurbo) regimeName.innerHTML = regimeText;
+  else regimeName.textContent = regime;
 
   const regimeCard =
     document.getElementById("regimeCard");
 
   regimeCard.className =
     "card regime-card " +
-    getRegimeClass(x.regime);
+    getRegimeClass(regime);
 
   const regimeStartRaw = x.regimeStartDate;
 
-  if (regimeStartRaw) {
+  if (regimeStartRaw && formatShortDate(regimeStartRaw) !== "—") {
 
     const d =
       new Date(regimeStartRaw + "T00:00:00");
@@ -619,14 +627,18 @@ function render(x) {
   } else {
 
     document.getElementById("regimeMeta")
-      .innerText = "--";
+      .innerText = "—";
   }
 
   const signalCard =
     document.getElementById("signalCard");
 
   const signalActive =
-    x.signalRegimeChange === true;
+    x.signalRegimeChange === true &&
+    typeof x.signal === "string" && Boolean(x.signal.trim());
+
+  document.getElementById("signalTitle").textContent =
+    signalActive ? "Regime Change Detected" : "";
 
   signalCard.style.display =
     signalActive ? "block" : "none";
@@ -643,6 +655,8 @@ function render(x) {
 
   pendingTransition.style.display =
     signalActive ? "block" : "none";
+  pendingTransition.textContent =
+    signalActive ? "Pending transition detected" : "";
 
   if (signalActive) {
 
@@ -651,7 +665,7 @@ function render(x) {
 
     document.getElementById("signalRegime")
       .innerText =
-      x.signal || "--";
+      x.signal || "—";
 
     document.getElementById("signalDate")
       .innerText =
@@ -659,21 +673,25 @@ function render(x) {
 
     document.getElementById("signal_spy")
       .innerText =
-      formatAllocation(sigAlloc.SPY || 0);
+      formatAllocation(sigAlloc.SPY);
 
     document.getElementById("signal_spxl")
       .innerText =
-      formatAllocation(sigAlloc.SPXL || 0);
+      formatAllocation(sigAlloc.SPXL);
 
     document.getElementById("signal_shv")
       .innerText =
-      formatAllocation(sigAlloc.SHV || 0);
+      formatAllocation(sigAlloc.SHV);
+  } else {
+    for (const id of ["signalRegime", "signalDate", "signal_spy", "signal_spxl", "signal_shv"]) {
+      document.getElementById(id).innerText = "—";
+    }
   }
 
   const updatedRaw =
     x.performance?.meta?.lastUpdated;
 
-  if (updatedRaw) {
+  if (updatedRaw && Number.isFinite(new Date(updatedRaw).getTime())) {
 
     const d = new Date(updatedRaw);
 
@@ -713,30 +731,27 @@ function render(x) {
   } else {
 
     document.getElementById("updated")
-      .innerText = "--";
+      .innerText = "—";
   }
 
-  document.getElementById("eq").src =
-    normalizeImagePath(x.equityFilename);
-
-  document.getElementById("ra").src =
-    normalizeImagePath(x.ratioFilename);
+  updateChart("eq", x.equityFilename);
+  updateChart("ra", x.ratioFilename);
 
   const gain =
-    x.regimeGain ?? 0;
+    numericValue(x.regimeGain);
 
   const peak =
-    x.regimePeak ?? 0;
+    numericValue(x.regimePeak);
 
   const capture =
-    x.regimePeakCapture ?? 0;
+    numericValue(x.regimePeakCapture);
 
   const dd =
-    x.regimeMaxDD ?? 0;
+    numericValue(x.regimeMaxDD);
 
   document.getElementById("t_return")
     .innerText =
-    (gain * 100).toFixed(2) + "%";
+    formatFraction(gain, 2);
 
   const peakCard =
     document.getElementById("peakCard");
@@ -747,8 +762,8 @@ function render(x) {
   document.getElementById("t_peak")
     .innerText =
     isTurbo
-      ? (peak * 100).toFixed(2) + "%"
-      : "--";
+      ? formatFraction(peak, 2)
+      : "—";
 
   const captureCard =
     document.getElementById("captureCard");
@@ -762,16 +777,16 @@ function render(x) {
   document.getElementById("t_capture")
     .innerText =
     showCapture
-      ? (capture * 100).toFixed(1) + "%"
-      : "--";
+      ? formatFraction(capture, 1)
+      : "—";
 
   document.getElementById("t_dd")
     .innerText =
-    (dd * 100).toFixed(2) + "%";
+    formatFraction(dd, 2);
 
   document.getElementById("t_days")
     .innerText =
-    x.regimeDays ?? "--";
+    numericValue(x.regimeDays) ?? "—";
 
   const isRiskPP =
     x.regime === "RiskOn++" ||
@@ -800,10 +815,10 @@ function render(x) {
       : "";
 
   const currentPrice =
-    Number(x.riskOnPPCurrent);
+    numericValue(x.riskOnPPCurrent);
 
   const watchPoint =
-    Number(x.riskOnPPStop);
+    numericValue(x.riskOnPPStop);
 
   const currentCard =
     document.getElementById(
@@ -817,8 +832,8 @@ function render(x) {
 
   const priceTriggered =
     isRiskPP &&
-    !Number.isNaN(currentPrice) &&
-    !Number.isNaN(watchPoint) &&
+    currentPrice !== null &&
+    watchPoint !== null &&
     currentPrice < watchPoint;
 
   currentCard.classList.toggle(
@@ -836,49 +851,75 @@ function render(x) {
 
   document.getElementById("alloc_spy")
     .innerText =
-    formatAllocation(rec.SPY || 0);
+    formatAllocation(rec.SPY);
 
   document.getElementById("alloc_spxl")
     .innerText =
-    formatAllocation(rec.SPXL || 0);
+    formatAllocation(rec.SPXL);
 
   document.getElementById("alloc_shv")
     .innerText =
-    formatAllocation(rec.SHV || 0);
+    formatAllocation(rec.SHV);
 
   document.getElementById("notes")
     .innerText =
-    x.signal_reason || "--";
+    x.signal_reason || "—";
 }
 
+function updateChart(id, filename) {
+  const img = document.getElementById(id);
+  const path = normalizeImagePath(filename);
+  if (path) {
+    if (img.getAttribute("src") !== path) img.src = path;
+  } else {
+    img.removeAttribute("src");
+  }
+}
+
+function clearDashboard() {
+  for (const id of ["regimeName", "regimeMeta", "t_return", "t_peak", "t_capture",
+    "t_dd", "t_days", "alloc_spy", "alloc_spxl", "alloc_shv", "signalRegime",
+    "signalDate", "signal_spy", "signal_spxl", "signal_shv", "riskpp_current",
+    "riskpp_entry", "riskpp_stop", "notes"]) {
+    document.getElementById(id).innerText = "—";
+  }
+  document.getElementById("regimeCard").className = "card regime-card";
+  for (const id of ["signalCard", "pendingTransition", "peakCard", "captureCard", "tradeLevels"]) {
+    document.getElementById(id).style.display = "none";
+  }
+  for (const id of ["signalTitle", "pendingTransition", "riskpp_status"]) {
+    document.getElementById(id).textContent = "";
+  }
+  document.getElementById("riskpp_current_card").classList.remove("triggered");
+  for (const id of ["eq", "ra", "zoomImg"]) document.getElementById(id).removeAttribute("src");
+  document.getElementById("zoomOverlay").style.display = "none";
+  document.getElementById("updated").innerText = "Dashboard data unavailable";
+}
+
+let loadingDashboard = false;
+
 async function load() {
-
-  const files = [
-    "backtestState.json",
-    "backtestState.JSON"
-  ];
-
-  for (const f of files) {
-
-    try {
-
-      const r =
-        await fetch(
-          f + "?t=" + Date.now()
-        );
-
-      if (!r.ok) continue;
-
-      render(await r.json());
-
-      return;
-
-    } catch {}
+  if (loadingDashboard) return;
+  loadingDashboard = true;
+  try {
+    const files = ["backtestState.json", "backtestState.JSON"];
+    for (const f of files) {
+      try {
+        const r = await fetch(f + "?t=" + Date.now(), { cache: "no-store" });
+        if (!r.ok) continue;
+        render(await r.json());
+        return;
+      } catch (error) {
+        console.warn("Dashboard data could not be loaded", error);
+      }
+    }
+    clearDashboard();
+  } finally {
+    loadingDashboard = false;
   }
 }
 
 load();
-
 setInterval(load, 10000);
 
 const overlay =
@@ -898,7 +939,7 @@ const zoomImg =
 
   img.onclick = () => {
 
-    if (!img.src) return;
+    if (!img.getAttribute("src")) return;
 
     zoomImg.src = img.src;
 
