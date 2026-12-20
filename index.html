@@ -139,6 +139,10 @@ body {
   line-height: 1.55;
 }
 
+.data-source-note:has(.data-status:empty) {
+  display: none;
+}
+
 .data-source-note a {
   color: #4da3ff;
   text-decoration: underline;
@@ -576,13 +580,15 @@ body {
     </div>
 
     <div class="data-source-note">
+      <!--
       <strong>Data Source:</strong> Performance statistics are dynamically loaded from the published TurboRegime backtest data. The static HTML source does not contain current performance figures.
       For independent or AI-assisted analysis, use the source files:
       <a id="homeBacktestSource" href="backtest2008.json">Backtest performance (JSON)</a> ·
       <a id="homeAnnualSource" href="annual2008.json">Annual statistics (JSON)</a> ·
       <a id="homeScenarioSource" href="scenarios.json">Backtest periods (JSON)</a>.
+      -->
       <div id="homeDataStatus" class="data-status" role="status">Loading performance data…</div>
-      <noscript>JavaScript is disabled. Open the linked data files to view the published results.</noscript>
+      <noscript>JavaScript is disabled. Enable JavaScript to display backtest performance.</noscript>
     </div>
 
     <div class="chart-card">
