@@ -3,7 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TurboRegime</title>
+  <title>TurboRegime — Yearly Performance</title>
+  <meta name="description" content="TurboRegime annual performance comparisons. Annual statistics and risk metrics are dynamically loaded from the published backtest data." />
+  <meta name="data-source" content="annual2008.JSON, backtest2008.JSON" />
+  <meta name="data-rendering" content="Dynamic JavaScript" />
+  <meta name="data-description" content="Annual returns, drawdowns, and beta are loaded from annual2008.JSON; aggregate risk ratios from backtest2008.JSON. Lowercase .json filename variants are also supported. Static HTML contains no annual performance statistics." />
+  <!--
+    Data sources: annual2008.JSON (annual returns, drawdowns, beta);
+    backtest2008.JSON (Sharpe, MAR, Sortino and SPY benchmark ratios).
+    Lowercase .json alternatives are supported. For quantitative analysis,
+    use the published JSON or rendered page after loading. Missing values
+    are not zero and no embedded example performance data is used.
+  -->
   <link rel="stylesheet" href="styles.css" />
   <style>
 
@@ -337,43 +348,43 @@
         <div class="hero-card">
           <div class="eyebrow">Annual Returns</div>
           <div class="page-title">TReg vs SPY</div>
-          <div class="kicker">Backtested across normal and dislocated market cycles, spanning 500+ regime changes, TReg outperformed SPY in every full year except 2008 and 2012 (with 2008 representing a partial year beginning 11/5/2008). Performance was materially stronger in most years, including a 42% outperformance in 2010. Max drawdowns were generally lower than or comparable to SPY, with 2012 being the only year where both return and drawdown trailed the benchmark.     </div>
+          <div class="kicker">Compare annual TurboRegime and SPY returns and drawdowns across historical market cycles, including partial years.</div>
         </div>
 
         <div class="metrics">
           <div class="card">
             <div class="metric-label">Best TReg Year</div>
-            <div class="metric-value" id="bestYear">--</div>
-            <div class="metric-sub" id="bestYearSub">--</div>
+            <div class="metric-value" id="bestYear">—</div>
+            <div class="metric-sub" id="bestYearSub">—</div>
           </div>
           <div class="card">
             <div class="metric-label">Worst TReg Year</div>
-            <div class="metric-value" id="worstYear">--</div>
-            <div class="metric-sub" id="worstYearSub">--</div>
+            <div class="metric-value" id="worstYear">—</div>
+            <div class="metric-sub" id="worstYearSub">—</div>
           </div>
           <div class="card">
             <div class="metric-label">Average TReg Return</div>
-            <div class="metric-value" id="avgReturn">--</div>
+            <div class="metric-value" id="avgReturn">—</div>
             <div class="metric-sub" id="avgReturnSub">Annual average</div>
           </div>
           <div class="card">
             <div class="metric-label">Beta</div>
-            <div class="metric-value" id="betaValue">--</div>
+            <div class="metric-value" id="betaValue">—</div>
             <div class="metric-sub">vs SPY</div>
           </div>
           <div class="card">
             <div class="metric-label">Sharpe</div>
-            <div class="metric-value" id="sharpeValue">--</div>
+            <div class="metric-value" id="sharpeValue">—</div>
             <div class="metric-sub" id="sharpeSub">vs SPY</div>
           </div>
           <div class="card">
             <div class="metric-label">MAR</div>
-            <div class="metric-value" id="marValue">--</div>
+            <div class="metric-value" id="marValue">—</div>
             <div class="metric-sub" id="marSub">vs SPY</div>
           </div>
           <div class="card">
             <div class="metric-label">Sortino</div>
-            <div class="metric-value" id="sortinoValue">--</div>
+            <div class="metric-value" id="sortinoValue">—</div>
             <div class="metric-sub" id="sortinoSub">vs SPY</div>
           </div>
 
@@ -383,6 +394,8 @@
       <section class="section">
         <div class="card">
 
+          <div id="dataStatus" class="metric-sub" role="status" style="margin-bottom:8px" hidden></div>
+          <noscript>Enable JavaScript to display annual performance data.</noscript>
           <div class="table-wrap">
             <table id="yearlyTable">
               <thead id="yearlyHead"></thead>
@@ -413,11 +426,6 @@
         'backtest2008.json'
       ];
 
-      const FALLBACK_ROWS = [
-        { year: 2008, "bSTRAT%": -8.75, "SPY%": -5.44, "SPXL%": -28.51, "SHV%": 0.38, "bStratdd%": -13.21, "SPYdd%": -21.57, "SPXLdd%": -53.01, "SHVdd%": -0.10 },
-        { year: 2009, "bSTRAT%": 43.48, "SPY%": 26.21, "SPXL%": 65.14, "SHV%": 0.19, "bStratdd%": -18.57, "SPYdd%": -27.14, "SPXLdd%": -64.33, "SHVdd%": -0.22 },
-        { year: 2010, "bSTRAT%": 57.59, "SPY%": 15.03, "SPXL%": 39.83, "SHV%": 0.16, "bStratdd%": -17.79, "SPYdd%": -15.72, "SPXLdd%": -43.44, "SHVdd%": -0.06 }
-      ];
 
       let currentRows = [];
       let currentView = 'both';
@@ -473,12 +481,16 @@
         return null;
       }
 
-      function numberValue(row, aliases) {
-        const raw = firstValue(row, aliases);
-        if (raw === null || raw === undefined || raw === '') return null;
-        const cleaned = String(raw).replace('%', '').replace(',', '').trim();
+      function numericValue(raw) {
+        if (typeof raw !== 'string' && typeof raw !== 'number') return null;
+        const cleaned = String(raw).replace('%', '').replace(/,/g, '').trim();
+        if (!cleaned) return null;
         const n = Number(cleaned);
         return Number.isFinite(n) ? n : null;
+      }
+
+      function numberValue(row, aliases) {
+        return numericValue(firstValue(row, aliases));
       }
 
       function textValue(row, aliases) {
@@ -487,8 +499,9 @@
       }
 
       function normalizeYear(raw) {
+        if (!String(raw || '').trim()) return '';
         const n = Number(String(raw).trim());
-        if (!Number.isFinite(n)) return String(raw || '');
+        if (!Number.isFinite(n)) return /^\d{4}/.test(raw) ? String(raw).slice(0, 4) : '';
         if (n > 1000000) return String(Math.floor(n / 10000));
         if (n > 10000) return String(Math.floor(n / 100));
         return String(Math.floor(n));
@@ -528,7 +541,7 @@
         return response.json();
       }
 
-      async function loadJsonOrFallback() {
+      async function loadAnnualJson() {
         for (const path of ANNUAL_JSON_PATHS) {
           try {
             const json = await tryFetchJson(path);
@@ -539,40 +552,43 @@
               throw new Error(`${path} loaded but no annual rows were found`);
             }
 
-            return { rows: rawRows.map(normalizeRow), usingFallback: false, sourcePath: path, rawRows, rawJson: json };
+            const rows = rawRows.filter(row => row && typeof row === 'object').map(normalizeRow)
+              .filter(row => /^\d{4}$/.test(row.year));
+            if (!rows.length) throw new Error('No valid annual rows found');
+            return { rows, sourcePath: path, rawJson: json };
           } catch (error) {
             logDebug(`Unable to load ${path}`, String(error && error.message ? error.message : error));
           }
         }
 
-        logDebug('Using embedded fallback rows', { rowCount: FALLBACK_ROWS.length });
-        return { rows: FALLBACK_ROWS.map(normalizeRow), usingFallback: true, sourcePath: null, rawRows: FALLBACK_ROWS, rawJson: null };
+        logDebug('Annual data unavailable');
+        return { rows: [], sourcePath: null, rawJson: null };
       }
 
       function fmtPercent(value, digits = 1) {
-        if (value === null || value === undefined || !Number.isFinite(Number(value))) return '<span class="muted">--</span>';
+        if (value === null || value === undefined || !Number.isFinite(Number(value))) return '<span class="muted">—</span>';
         const n = Number(value);
         return `<span class="${n >= 0 ? 'pos' : 'neg'}">${n.toFixed(digits)}%</span>`;
       }
 
       function fmtPlainPercent(value, digits = 1) {
-        if (value === null || value === undefined || !Number.isFinite(Number(value))) return '--';
+        if (value === null || value === undefined || !Number.isFinite(Number(value))) return '—';
         return `${Number(value).toFixed(digits)}%`;
       }
 
       function fmtNeutralPercent(value, digits = 1) {
-        if (value === null || value === undefined || !Number.isFinite(Number(value))) return '<span class="muted">--</span>';
+        if (value === null || value === undefined || !Number.isFinite(Number(value))) return '<span class="muted">—</span>';
         return `<span class="muted">${Number(value).toFixed(digits)}%</span>`;
       }
 
       function fmtDeltaInline(value, digits = 1, suffix = '%') {
-        if (value === null || value === undefined || !Number.isFinite(Number(value))) return '<span class="muted">--</span>';
+        if (value === null || value === undefined || !Number.isFinite(Number(value))) return '<span class="muted">—</span>';
         const n = Number(value);
         return `<span class="${n >= 0 ? 'pos' : 'neg'}">${n.toFixed(digits)}${suffix}</span>`;
       }
 
       function fmtText(value) {
-        return value === null || value === undefined || value === '' ? '--' : String(value);
+        return value === null || value === undefined || value === '' ? '—' : String(value);
       }
 
       function setMetric(id, html) {
@@ -595,10 +611,12 @@
         const validSpy = rows.filter(r => Number.isFinite(r.spyReturn));
 
         if (!valid.length) {
-          setText('bestYear', '--');
-          setText('worstYear', '--');
-          setText('avgReturn', '--');
-          setText('positivePct', '--');
+          setText('bestYear', '—');
+          setText('worstYear', '—');
+          setText('avgReturn', '—');
+          setText('bestYearSub', 'SPY: —');
+          setText('worstYearSub', 'SPY: —');
+          setText('avgReturnSub', 'Annual average');
           return;
         }
 
@@ -736,20 +754,20 @@
 
       function setPlainMetric(id, value, digits = 2) {
         const el = document.getElementById(id);
-        const n = Number(value);
-        if (el && Number.isFinite(n)) {
-          el.textContent = n.toFixed(digits);
-        }
+        const n = numericValue(value);
+        if (el) el.textContent = n === null ? '—' : n.toFixed(digits);
       }
 
       function setMetricComparison(valueId, subId, tregValue, spyValue, digits = 2) {
         setPlainMetric(valueId, tregValue, digits);
 
         const subEl = document.getElementById(subId);
-        const tregNum = Number(tregValue);
-        const spyNum = Number(spyValue);
+        const tregNum = numericValue(tregValue);
+        const spyNum = numericValue(spyValue);
 
-        if (!subEl || !Number.isFinite(tregNum) || !Number.isFinite(spyNum)) return;
+        if (!subEl) return;
+        subEl.textContent = 'SPY ' + (spyNum === null ? '—' : spyNum.toFixed(digits));
+        if (tregNum === null || spyNum === null) return;
 
         const delta = tregNum - spyNum;
         subEl.innerHTML = `SPY ${spyNum.toFixed(digits)} · Δ ${fmtDeltaInline(delta, digits, '')}`;
@@ -781,52 +799,47 @@
           ? backtestJson.performance.current
           : null;
 
-        if (!current) return;
-
-        const spy = findSpyBenchmark(backtestJson);
-
-        if (!spy) {
-          setPlainMetric('sharpeValue', current.sharpe, 2);
-          setPlainMetric('marValue', current.mar, 2);
-          setPlainMetric('sortinoValue', current.sortino, 2);
-          return;
-        }
-
-        setMetricComparison('sharpeValue', 'sharpeSub', current.sharpe, spy.sharpe, 2);
-        setMetricComparison('marValue', 'marSub', current.mar, spy.mar, 2);
-        setMetricComparison('sortinoValue', 'sortinoSub', current.sortino, spy.sortino, 2);
+        const spy = findSpyBenchmark(backtestJson) || {};
+        const values = current || {};
+        setMetricComparison('sharpeValue', 'sharpeSub', values.sharpe, spy.sharpe, 2);
+        setMetricComparison('marValue', 'marSub', values.mar, spy.mar, 2);
+        setMetricComparison('sortinoValue', 'sortinoSub', values.sortino, spy.sortino, 2);
+        return [beta, values.sharpe, values.mar, values.sortino, spy.sharpe, spy.mar, spy.sortino]
+          .every(value => numericValue(value) !== null);
       }
 
       function setupControls() {}
 
-      function applyStatus(result) {
-        if (result.usingFallback) {
-          if (dataStatus) dataStatus.textContent = 'Preview mode: using embedded fallback data because annual2008.JSON could not be loaded.';
-          if (tableSub) if (tableSub) tableSub.textContent = 'Using embedded fallback annual data.';
-        } else {
-          if (dataStatus) dataStatus.textContent = `Annual performance sourced from ${result.sourcePath}.`;
-          if (tableSub) tableSub.textContent = `Loaded ${currentRows.length} annual rows from ${result.sourcePath}.`;
-        }
+      function applyStatus(message) {
+        if (!dataStatus) return;
+        dataStatus.textContent = message;
+        dataStatus.hidden = !message;
       }
 
       setupControls();
+      renderHeader();
+      applyStatus('Loading annual performance data…');
 
-      loadJsonOrFallback()
-        .then(async result => {
+      Promise.all([loadAnnualJson(), loadBacktestJsonOrNull()])
+        .then(([result, backtestJson]) => {
           currentRows = result.rows;
-          const backtestJson = await loadBacktestJsonOrNull();
-          populateRiskMetricCards(result.rawJson, backtestJson);
-          applyStatus(result);
+          const riskComplete = populateRiskMetricCards(result.rawJson, backtestJson);
           populateSummary(currentRows);
           renderTable(currentRows);
+          const messages = [];
+          if (!currentRows.length) messages.push('Annual performance data unavailable.');
+          else if (currentRows.some(row => [row.tRegReturn, row.spyReturn, row.tRegDd, row.spyDd]
+            .some(value => !Number.isFinite(value)))) messages.push('Some annual performance data is missing.');
+          if (!riskComplete) messages.push('Some risk metrics are unavailable.');
+          applyStatus(messages.join(' '));
         })
         .catch(error => {
           logDebug('Unexpected failure', String(error && error.message ? error.message : error));
-          currentRows = FALLBACK_ROWS.map(normalizeRow);
-          if (dataStatus) dataStatus.textContent = 'Preview mode: using embedded fallback data because annual data failed to render.';
-          if (tableSub) tableSub.textContent = 'Using embedded fallback annual data.';
+          currentRows = [];
           populateSummary(currentRows);
+          populateRiskMetricCards(null, null);
           renderTable(currentRows);
+          applyStatus('Unable to load annual performance data. Please try again later.');
         });
     })();
 
