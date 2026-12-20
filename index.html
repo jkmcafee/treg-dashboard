@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TurboRegime</title>
+<meta name="description" content="TurboRegime strategy information and dynamically loaded backtest performance. The linked JSON data files contain authoritative performance statistics.">
+<meta name="data-source" content="backtest2008.json, annual2008.json, scenarios.json">
+<meta name="data-rendering" content="Dynamic JavaScript">
+<meta name="data-description" content="Performance metrics are dynamically loaded from backtest2008.json; annual statistics from annual2008.json; backtest dates from scenarios.json. Consult these linked JSON files for quantitative analysis. Static HTML contains no current performance figures.">
 <link rel="stylesheet" href="styles.css">
 
 <style>
@@ -126,6 +130,27 @@ body {
   color: var(--muted);
   font-size: 12px;
   line-height: 1.35;
+}
+
+.data-source-note {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.data-source-note a {
+  color: #4da3ff;
+  text-decoration: underline;
+}
+
+.data-status {
+  margin-top: 5px;
+}
+
+.data-status[data-error="true"] {
+  color: var(--text);
+  font-weight: bold;
 }
 
 .chart-card {
@@ -522,73 +547,82 @@ body {
   </section>
 
   <section class="section">
-    <div id="homeBacktestYears" class="section-label">18+ Year Backtest</div>
+    <div id="homeBacktestYears" class="section-label">Historical Backtest</div>
     <h2>Built to outperform. Designed to protect.</h2>
     <p id="homeBacktestPeriod" class="section-intro">
-      Backtested from Nov 2008 through Apr 2026 across bull markets, crashes,
-      corrections, and recoveries.
+      Backtest period: —
     </p>
 
     <div class="metrics">
       <div class="metric-card">
-        <div id="homeTotalReturn" class="value">40.5x</div>
-        <div id="homeTotalReturnSub" class="label">TReg total return<br>vs SPY 2.7x</div>
+        <div id="homeTotalReturn" class="value">—</div>
+        <div id="homeTotalReturnSub" class="label">TReg total return<br>vs SPY —</div>
       </div>
 
       <div class="metric-card">
-        <div id="homeCagr" class="value">23.6%</div>
-        <div id="homeCagrSub" class="label">CAGR annualized<br>vs SPY 9.4%</div>
+        <div id="homeCagr" class="value">—</div>
+        <div id="homeCagrSub" class="label">CAGR annualized<br>vs SPY —</div>
       </div>
 
       <div class="metric-card">
-        <div id="homeMaxDD" class="value bad">-23.4%</div>
-        <div id="homeMaxDDSub" class="label">Max drawdown<br>vs SPY -33.7%</div>
+        <div id="homeMaxDD" class="value bad">—</div>
+        <div id="homeMaxDDSub" class="label">Max drawdown<br>vs SPY —</div>
       </div>
 
       <div class="metric-card">
-        <div id="homeMar" class="value">1.01</div>
-        <div id="homeMarSub" class="label">MAR / Calmar ratio<br>vs SPY 0.42</div>
+        <div id="homeMar" class="value">—</div>
+        <div id="homeMarSub" class="label">MAR / Calmar ratio<br>vs SPY —</div>
       </div>
+    </div>
+
+    <div class="data-source-note">
+      <strong>Data Source:</strong> Performance statistics are dynamically loaded from the published TurboRegime backtest data. The static HTML source does not contain current performance figures.
+      For independent or AI-assisted analysis, use the source files:
+      <a id="homeBacktestSource" href="backtest2008.json">Backtest performance (JSON)</a> ·
+      <a id="homeAnnualSource" href="annual2008.json">Annual statistics (JSON)</a> ·
+      <a id="homeScenarioSource" href="scenarios.json">Backtest periods (JSON)</a>.
+      <div id="homeDataStatus" class="data-status" role="status">Loading performance data…</div>
+      <noscript>JavaScript is disabled. Open the linked data files to view the published results.</noscript>
     </div>
 
     <div class="chart-card">
       <div class="chart-head">
-        <div id="homeChartTitle">Equity growth — TReg vs SPY (Nov 2008 – Apr 2026)</div>
-        <div id="homeChartSummary">TReg 40.5x · SPY 2.7x</div>
+        <div id="homeChartTitle">Equity growth — TReg vs SPY</div>
+        <div id="homeChartSummary">TReg — · SPY —</div>
       </div>
 
       <div class="chart">
-        <img id="homeEquityChart" alt="TurboRegime equity growth chart">
+        <img id="homeEquityChart" alt="TurboRegime equity growth chart" style="display:none">
       </div>
 
       <div class="chart-notes">
         <div class="note-card">
           <div class="kicker">Best TREG Year</div>
           <div>
-            <span id="homeBestYear" class="value">57.4%</span>
-            <span id="homeBestYearYear" class="year-inline">(2019)</span>
+            <span id="homeBestYear" class="value">—</span>
+            <span id="homeBestYearYear" class="year-inline"></span>
           </div>
-          <div id="homeBestYearSub" class="subline">SPY: 32.3% (2013) · <span class="delta">Δ 25.0%</span></div>
+          <div id="homeBestYearSub" class="subline">SPY: —</div>
         </div>
 
         <div class="note-card">
           <div class="kicker">Worst TREG Year</div>
           <div>
-            <span id="homeWorstYear" class="value bad">-15.3%</span>
-            <span id="homeWorstYearYear" class="year-inline">(2022)</span>
+            <span id="homeWorstYear" class="value bad">—</span>
+            <span id="homeWorstYearYear" class="year-inline"></span>
           </div>
-          <div id="homeWorstYearSub" class="subline">SPY: -18.2% (2022) · <span class="delta">Δ 2.8%</span></div>
+          <div id="homeWorstYearSub" class="subline">SPY: —</div>
         </div>
 
         <div class="note-card">
           <div class="kicker">Average TREG Yearly Return</div>
-          <div id="homeAvgAnnual" class="value">23.3%</div>
-          <div id="homeAvgAnnualSub" class="subline">SPY 13.9% · <span class="delta">Δ 9.4%</span></div>
+          <div id="homeAvgAnnual" class="value">—</div>
+          <div id="homeAvgAnnualSub" class="subline">SPY —</div>
         </div>
 
         <div class="note-card">
           <div class="kicker">Beta</div>
-          <div id="homeBeta" class="value">1.23</div>
+          <div id="homeBeta" class="value">—</div>
           <div class="subline">vs SPY</div>
         </div>
       </div>
@@ -641,14 +675,14 @@ body {
         <h3>Yearly Performance</h3>
         <div class="question">“Show me the bad years too.”</div>
         <p>
-          18 years of annual returns versus SPY — including every year TReg
+          Historical annual returns versus SPY — including every year TReg
           underperformed. No cherry picking. No hiding the full picture.
         </p>
 
         <ul>
           <li>Year-by-year TReg vs SPY comparison</li>
           <li>Annual drawdown vs SPY drawdown</li>
-          <li>Outperformed SPY in 15 of 17 full years</li>
+          <li>Full-year performance comparisons</li>
         </ul>
 
         <div class="premium-footer">
@@ -701,7 +735,7 @@ function firstNumber(obj, paths) {
     const value = getPath(obj, path);
     if (value === undefined || value === null || value === "") continue;
     const n = Number(value);
-    if (!Number.isNaN(n)) return n;
+    if (Number.isFinite(n)) return n;
   }
   return null;
 }
@@ -715,17 +749,17 @@ function firstText(obj, paths) {
 }
 
 function pct(value) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) return "--";
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
   return Number(value).toFixed(1) + "%";
 }
 
 function num(value, digits = 2) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) return "--";
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
   return Number(value).toFixed(digits);
 }
 
 function multipleFromReturnPct(value) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) return "--";
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
   return (1 + Number(value) / 100).toFixed(1) + "x";
 }
 
@@ -733,7 +767,7 @@ function formatMonthYear(value) {
   if (!value) return "";
   const d = new Date(value);
   if (Number.isNaN(d.getTime())) return "";
-  return d.toLocaleDateString("en-US", { month: "short", year: "numeric" });
+  return d.toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 function fmtYear(value) {
@@ -746,7 +780,7 @@ function fmtYear(value) {
 }
 
 function pctOne(value) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) return "--";
+  if (value === null || value === undefined || Number.isNaN(Number(value))) return "—";
   return Number(value).toFixed(1) + "%";
 }
 
@@ -765,6 +799,50 @@ function setText(id, value) {
 function setHTML(id, value) {
   const el = document.getElementById(id);
   if (el) el.innerHTML = value;
+}
+
+const sourceStatus = { performance: "loading", annual: "loading", dates: "loading" };
+
+function updateSourceStatus(key, status) {
+  sourceStatus[key] = status;
+  const labels = { performance: "Backtest performance", annual: "Annual statistics", dates: "Backtest dates" };
+  const missing = Object.keys(sourceStatus).filter(k => sourceStatus[k] === "unavailable");
+  const partial = Object.keys(sourceStatus).filter(k => sourceStatus[k] === "incomplete");
+  const loading = Object.values(sourceStatus).includes("loading");
+  const messages = [];
+  if (missing.length) messages.push(missing.map(k => labels[k]).join(", ") + " unavailable.");
+  if (partial.length) messages.push(partial.map(k => labels[k]).join(", ") + " incomplete.");
+  if (missing.length || partial.length) messages.push("Missing values are shown as —.");
+  if (loading) messages.push("Loading remaining data…");
+  const el = document.getElementById("homeDataStatus");
+  if (el) {
+    const message = messages.join(" ");
+    if (el.textContent !== message) el.textContent = message;
+    el.dataset.error = String(Boolean(missing.length || partial.length));
+  }
+}
+
+function resetHomepageMetrics() {
+  for (const id of ["homeTotalReturn", "homeCagr", "homeMaxDD", "homeMar"]) setText(id, "—");
+  setHTML("homeTotalReturnSub", "TReg total return<br>vs SPY —");
+  setHTML("homeCagrSub", "CAGR annualized<br>vs SPY —");
+  setHTML("homeMaxDDSub", "Max drawdown<br>vs SPY —");
+  setHTML("homeMarSub", "MAR / Calmar ratio<br>vs SPY —");
+  setText("homeChartSummary", "TReg — · SPY —");
+  const img = document.getElementById("homeEquityChart");
+  if (img) { img.removeAttribute("src"); img.style.display = "none"; }
+}
+
+function resetAnnualMetrics() {
+  for (const id of ["homeBestYear", "homeWorstYear", "homeAvgAnnual", "homeBeta"]) setText(id, "—");
+  for (const id of ["homeBestYearYear", "homeWorstYearYear"]) setText(id, "");
+  for (const id of ["homeBestYearSub", "homeWorstYearSub", "homeAvgAnnualSub"]) setText(id, "SPY: —");
+}
+
+function resetScenarioDates() {
+  setText("homeBacktestYears", "Historical Backtest");
+  setText("homeBacktestPeriod", "Backtest period: —");
+  setText("homeChartTitle", "Equity growth — TReg vs SPY");
 }
 
 function renderHomepage(state) {
@@ -855,44 +933,35 @@ function renderHomepage(state) {
   ]);
 
   
-  if (totalReturnPct !== null) 
-  { 
-    setText("homeTotalReturn", pctOne(totalReturnPct));
-  }
-
-  if (spyReturnPct !== null) {
-    setHTML(
-     "homeTotalReturnSub",
-     "TReg total return · " +
-     multipleFromReturnPct(totalReturnPct) +
-     "<br>vs SPY " +
-     pctOne(spyReturnPct) +
-     " · " +
-     multipleFromReturnPct(spyReturnPct)
-   );
-  }
-
-
-  if (cagrPct !== null) setText("homeCagr", pct(cagrPct));
-  if (spyCagrPct !== null) setHTML("homeCagrSub", "CAGR annualized<br>vs SPY " + pct(spyCagrPct));
-
-  if (maxDrawdownPct !== null) setText("homeMaxDD", pct(maxDrawdownPct));
-  if (spyMaxDrawdownPct !== null) setHTML("homeMaxDDSub", "Max drawdown<br>vs SPY " + pct(spyMaxDrawdownPct));
-
-  if (mar !== null) setText("homeMar", num(mar, 2));
-  if (spyMar !== null) setHTML("homeMarSub", "MAR / Calmar ratio<br>vs SPY " + num(spyMar, 2));
-
-
-
-  if (totalReturnPct !== null && spyReturnPct !== null) {
-    setText("homeChartSummary", "TReg " + multipleFromReturnPct(totalReturnPct) + " · SPY " + multipleFromReturnPct(spyReturnPct));
-  }
+  setText("homeTotalReturn", pctOne(totalReturnPct));
+  setHTML("homeTotalReturnSub",
+    "TReg total return · " + multipleFromReturnPct(totalReturnPct) +
+    "<br>vs SPY " + pctOne(spyReturnPct) + " · " + multipleFromReturnPct(spyReturnPct));
+  setText("homeCagr", pct(cagrPct));
+  setHTML("homeCagrSub", "CAGR annualized<br>vs SPY " + pct(spyCagrPct));
+  setText("homeMaxDD", pct(maxDrawdownPct));
+  setHTML("homeMaxDDSub", "Max drawdown<br>vs SPY " + pct(spyMaxDrawdownPct));
+  setText("homeMar", num(mar, 2));
+  setHTML("homeMarSub", "MAR / Calmar ratio<br>vs SPY " + num(spyMar, 2));
+  setText("homeChartSummary", "TReg " + multipleFromReturnPct(totalReturnPct) +
+    " · SPY " + multipleFromReturnPct(spyReturnPct));
 
   const equityFilename = firstText(state, ["equityFilename", "performance.meta.equityFilename"]);
   const img = document.getElementById("homeEquityChart");
   if (img && equityFilename) {
-    img.src = normalizeImagePath(equityFilename);
+    const path = normalizeImagePath(equityFilename);
+    img.onload = () => { img.style.display = "block"; };
+    img.onerror = () => { img.style.display = "none"; };
+    if (img.getAttribute("src") !== path) {
+      img.style.display = "none";
+      img.src = path;
+    }
+  } else if (img) {
+    img.removeAttribute("src");
+    img.style.display = "none";
   }
+  return [totalReturnPct, spyReturnPct, cagrPct, spyCagrPct, maxDrawdownPct,
+    spyMaxDrawdownPct, mar, spyMar].every(Number.isFinite);
 }
 
 
@@ -979,7 +1048,8 @@ function renderAnnualHomepageSummary(annualJson) {
   const valid = rows.filter(r => Number.isFinite(r.tRegReturn));
   const validSpy = rows.filter(r => Number.isFinite(r.spyReturn));
 
-  if (!valid.length) return;
+  resetAnnualMetrics();
+  if (!valid.length) return false;
 
   const best = valid.reduce((a, b) => b.tRegReturn > a.tRegReturn ? b : a, valid[0]);
   const worst = valid.reduce((a, b) => b.tRegReturn < a.tRegReturn ? b : a, valid[0]);
@@ -1034,92 +1104,80 @@ function renderAnnualHomepageSummary(annualJson) {
     );
   }
 
-  const beta = annualJson && annualJson.meta
-    ? Number(annualJson.meta.betaVsSpy)
-    : NaN;
+  const beta = firstNumber(annualJson, ["meta.betaVsSpy"]);
 
   if (Number.isFinite(beta)) {
     setText("homeBeta", num(beta, 2));
   }
+  return rows.length > 0 && valid.length === rows.length && validSpy.length === rows.length && Number.isFinite(beta);
 }
 
-async function loadAnnualHomepageSummary() {
-  const files = ["annual2008.JSON", "annual2008.json"];
-
+async function loadDynamicSource(key, files, linkId, render, reset) {
   for (const f of files) {
     try {
       const r = await fetch(f + "?t=" + Date.now());
       if (!r.ok) continue;
-
-      const annualJson = await r.json();
-      renderAnnualHomepageSummary(annualJson);
+      const data = await r.json();
+      const complete = render(data);
+      const link = document.getElementById(linkId);
+      if (link) link.href = f;
+      updateSourceStatus(key, complete ? "ready" : "incomplete");
       return;
-    } catch {}
+    } catch (error) {
+      console.warn("Unable to load " + f, error);
+    }
   }
+  reset();
+  updateSourceStatus(key, "unavailable");
 }
 
-async function loadScenarioDates() {
+function loadAnnualHomepageSummary() {
+  return loadDynamicSource("annual", ["annual2008.json", "annual2008.JSON"],
+    "homeAnnualSource", renderAnnualHomepageSummary, resetAnnualMetrics);
+}
+
+function renderScenarioDates(data) {
+  resetScenarioDates();
+  const firstScenario = data.scenarios?.[0];
+  if (!firstScenario) return false;
+  const periodYears = firstNumber(firstScenario, ["periodYears"]);
+  const startLabel = formatMonthYear(firstScenario.startDate);
+  const endLabel = formatMonthYear(firstScenario.endDate);
+
+  if (Number.isFinite(periodYears) && periodYears > 0) {
+    setText("homeBacktestYears", Math.floor(periodYears) + "+ Year Backtest");
+  }
+  if (startLabel && endLabel) {
+    setText("homeBacktestPeriod", "Backtested from " + startLabel + " through " +
+      endLabel + " across bull markets, crashes, corrections, and recoveries.");
+    setText("homeChartTitle", "Equity growth — TReg vs SPY (" + startLabel + " – " + endLabel + ")");
+  }
+  return Boolean(startLabel && endLabel && Number.isFinite(periodYears) && periodYears > 0);
+}
+
+function loadScenarioDates() {
+  return loadDynamicSource("dates", ["scenarios.json"],
+    "homeScenarioSource", renderScenarioDates, resetScenarioDates);
+}
+
+function loadHomepageState() {
+  return loadDynamicSource("performance", ["backtest2008.json", "backtest2008.JSON"],
+    "homeBacktestSource", renderHomepage, resetHomepageMetrics);
+}
+
+let refreshRunning = false;
+async function refreshHomepageData() {
+  if (refreshRunning) return;
+  refreshRunning = true;
   try {
-    const r = await fetch("scenarios.json?t=" + Date.now());
-    if (!r.ok) return;
-
-    const data = await r.json();
-    const firstScenario = data.scenarios?.[0];
-    if (!firstScenario) return;
-
-    const startDate = firstScenario.startDate;
-    const endDate = firstScenario.endDate;
-    const periodYears = Number(firstScenario.periodYears);
-
-    const startLabel = formatMonthYear(startDate);
-    const endLabel = formatMonthYear(endDate);
-
-    if (!Number.isNaN(periodYears)) {
-      setText("homeBacktestYears", Math.floor(periodYears) + "+ Year Backtest");
-    }
-
-    if (startLabel || endLabel) {
-      setText(
-        "homeBacktestPeriod",
-        "Backtested from " +
-        (startLabel || "Start") +
-        " through " +
-        (endLabel || "Current") +
-        " across bull markets, crashes, corrections, and recoveries."
-      );
-
-      setText(
-        "homeChartTitle",
-        "Equity growth — TReg vs SPY (" +
-        (startLabel || "Start") +
-        " – " +
-        (endLabel || "Current") +
-        ")"
-      );
-    }
-  } catch {}
-}
-
-async function loadHomepageState() {
-  const files = ["backtest2008.json", "backtest2008.JSON"];
-  for (const f of files) {
-    try {
-      const r = await fetch(f + "?t=" + Date.now());
-      if (!r.ok) continue;
-      const state = await r.json();
-      renderHomepage(state);
-      return;
-    } catch {}
+    await Promise.all([loadHomepageState(), loadScenarioDates(), loadAnnualHomepageSummary()]);
+  } finally {
+    refreshRunning = false;
   }
 }
 
-loadHomepageState();
-loadScenarioDates();
-loadAnnualHomepageSummary();
-setInterval(loadHomepageState, 10000);
-setInterval(loadScenarioDates, 10000);
-setInterval(loadAnnualHomepageSummary, 10000);
-
+refreshHomepageData();
+setInterval(refreshHomepageData, 10000);
 
 
 function setTheme(theme) {
