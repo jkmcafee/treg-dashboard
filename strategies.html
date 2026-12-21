@@ -12,6 +12,11 @@ h3{color:#99aabe;font-size:13px;letter-spacing:.2px;margin-bottom:9px}
 .regimes{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .regimes.has-projection{grid-template-columns:minmax(0,1fr);gap:0}
 .regimes section{padding:14px 12px;min-height:132px;display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+.regimes section.pending-regime{min-height:132px;display:block;background:linear-gradient(#392e18,#211d15);border-color:#c4a34b}
+.pending-regime h3{color:#d9c495}
+.regimes .pending-regime b{color:#fff2d0;font-size:17px}
+.regimes .pending-regime p{color:#ddcda9;margin-top:6px}
+.pending-regime .tiles{margin-top:10px}
 .regimes section.has-new{grid-template-columns:minmax(0,1fr) auto;gap:10px}
 .regimes section.has-trigger{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .regime-main{min-width:0}
@@ -42,6 +47,12 @@ h3{color:#99aabe;font-size:13px;letter-spacing:.2px;margin-bottom:9px}
 .regime-off{background:linear-gradient(#45232f,#1e111f);border-color:#995353}
 .regime-turbo{background:linear-gradient(#173453,#101c33);border-color:#497cb7}
 .regime-normal{background:linear-gradient(#183c2b,#102619);border-color:#427c5b}
+/* A pending transition is highlighted only by the yellow signal card.
+   The still-active regime is visually neutral until the decision is final. */
+.regimes.has-projection section:not(.pending-regime){background:#0c1423;border-color:#30394a}
+.regimes.has-projection section:not(.pending-regime) .regime-heading b{color:#bbc5d5}
+.regimes.has-projection .trigger-row{border-left-color:#30394a}
+.regimes .pending-transition-note{color:#ffdf79;font-size:11px;line-height:1.3;margin:7px 0 0}
 b{display:block;font-size:25px;color:white}p{color:#a0aec2;margin-top:6px}
 small{display:block;color:#9bacbf;font-size:12px;margin:7px 0 1px}
 .pair{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#a4b5cb;padding:5px 0}.pair strong{font-size:14px;color:#eef5ff;text-align:right}.tiles{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}.stats{max-width:262px}
@@ -50,21 +61,21 @@ small{display:block;color:#9bacbf;font-size:12px;margin:7px 0 1px}
 .tiles span{display:block;font-size:11px;color:#a4b5cb;margin-bottom:6px}strong{font-size:18px}
 @media(max-width:380px){section{padding:13px 10px}.tiles{gap:4px}strong{font-size:16px}}
 </style><header><h1>Strategies</h1></header><main><section class="shared-quotes"><h3>Quotes</h3><div class="tiles quote-grid" style="--quote-columns:4"><div title="Adjusted close · 2026-12-18"><span>SPY</span><strong>$727.39</strong></div><div title="Adjusted close · 2026-12-18"><span>SPXL</span><strong>$220.82</strong></div><div title="Adjusted close · 2026-12-18"><span>QQQ</span><strong>$677.90</strong></div><div title="Adjusted close · 2026-12-18"><span>SHV</span><strong>$109.87</strong></div></div></section><article><h2>TReg</h2>
-<div class="regimes"><section class="regime-turbo has-new"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>Turbo</b></div><p>Since 2026-12-18</p></div><div class="new-regime-side"><span class="new-regime-badge">REGIME CHANGE</span></div></section></div>
+<div class="regimes"><section class="regime-turbo"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>Turbo</b></div><p>Since 2026-12-18</p></div></section></div>
 
-<section><h3>Last Updated</h3><time datetime="2026-12-18T16:48:21-05:00" title="2026-12-18 · EOD">2026-12-18 4:48 PM ET</time><small></small></section>
+<section><h3>Last Updated</h3><time datetime="2026-12-21T09:09:07-05:00" title="2026-12-18 · EOD">2026-12-21 9:09 AM ET</time><small></small></section>
 <section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+0.00%</strong></div><div><span>Max DD</span><strong>0.00%</strong></div><div><span>Trading Days</span><strong>1</strong></div></div></section>
-<section><span class="new-regime-badge allocation-change-badge">ALLOCATION CHANGE</span><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>SPXL</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
+<section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>SPXL</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
 </article><article><h2>TReg Lite</h2>
 <div class="regimes"><section class="regime-normal"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>RiskOn</b></div><p>Since 2026-12-15</p></div></section></div>
 
-<section><h3>Last Updated</h3><time datetime="2026-12-18T16:48:29-05:00" title="2026-12-18 · EOD">2026-12-18 4:48 PM ET</time><small></small></section>
+<section><h3>Last Updated</h3><time datetime="2026-12-21T09:09:14-05:00" title="2026-12-18 · EOD">2026-12-21 9:09 AM ET</time><small></small></section>
 <section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+8.20%</strong></div><div><span>Max DD</span><strong>0.00%</strong></div><div><span>Trading Days</span><strong>4</strong></div></div></section>
 <section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>QQQ</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
 </article><article><h2>TReg Early</h2>
 <div class="regimes"><section class="regime-turbo"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>Turbo</b></div><p>Since 2026-11-23</p></div></section></div>
 
-<section><h3>Last Updated</h3><time datetime="2026-12-18T16:48:38-05:00" title="2026-12-18 · EOD">2026-12-18 4:48 PM ET</time><small></small></section>
+<section><h3>Last Updated</h3><time datetime="2026-12-21T09:09:24-05:00" title="2026-12-18 · EOD">2026-12-21 9:09 AM ET</time><small></small></section>
 <section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+0.78%</strong></div><div><span>Max DD</span><strong>-20.17%</strong></div><div><span>Trading Days</span><strong>19</strong></div></div></section>
 <section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>SPXL</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
 </article></main>
