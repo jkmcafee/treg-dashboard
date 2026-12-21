@@ -4,9 +4,9 @@
   "riskOn": true,
   "lastRiskOn": true,
   "signalChange": false,
-  "ratio": "0.9752",
+  "ratio": "0.9754",
   "ratioMA": "0.9503",
-  "ratioDelta": "0.0249",
+  "ratioDelta": "0.0250",
   "perfStartDate": "2025-01-03",
   "perfSpy": -100,
   "perfSpxl": 5679.6,
@@ -30,7 +30,7 @@
     "SHV": "0.00"
   },
   "regimeDays": 1,
-  "regimeGain": 0.01629999999999998,
+  "regimeGain": 0.016699999999999937,
   "performance": {
     "meta": {
       "strategyName": "TReg",
@@ -41,17 +41,17 @@
       "startDate": "2025-12-21",
       "endDate": "2026-12-21",
       "periodYears": "1.00",
-      "lastUpdated": "2026-12-21T15:45:03.966130"
+      "lastUpdated": "2026-12-21T15:48:03.461795"
     },
     "current": {
-      "totalReturnPct": "26.65",
-      "cagrPct": "26.75",
+      "totalReturnPct": "26.70",
+      "cagrPct": "26.80",
       "maxDrawdownPct": "-9.60",
       "sharpe": "1.64",
       "mar": "2.79",
-      "sortino": "2.80",
+      "sortino": "2.81",
       "ulcer": "3.46",
-      "upi": "6.70"
+      "upi": "6.72"
     },
     "benchmarks": {
       "SPY": {
@@ -75,28 +75,28 @@
         "upi": "0.16"
       },
       "SHV": {
-        "totalReturnPct": "3.58",
-        "cagrPct": "3.59",
+        "totalReturnPct": "3.57",
+        "cagrPct": "3.58",
         "maxDrawdownPct": "-0.03",
-        "sharpe": "1570.21",
-        "mar": "131.89",
-        "sortino": "86.48",
+        "sharpe": "1570.28",
+        "mar": "131.60",
+        "sortino": "86.26",
         "ulcer": "0.00",
-        "upi": "14.02"
+        "upi": "13.99"
       }
     }
   },
   "boostTrigger": false,
   "regimeStartDate": "2026-12-21",
   "regimeSignalDate": "2026-12-18",
-  "regimePeak": 0.01629999999999998,
+  "regimePeak": 0.016699999999999937,
   "regimePeakLimit": 0.0,
   "regimePeakCapture": 1.0,
   "regimeMaxDD": 0.0,
-  "riskOnPPCurrent": 224.42,
+  "riskOnPPCurrent": 224.5,
   "riskOnPPEntry": 220.82,
   "riskOnPPStop": 220.82,
-  "regimeEstGain": 0.0163,
+  "regimeEstGain": 0.0167,
   "signal": "RiskOn++",
   "signal_change": true,
   "signalRegimeChange": false,
