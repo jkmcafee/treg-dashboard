@@ -1,4 +1,20 @@
-<!doctype html><html lang="en"><meta charset="utf-8">
+<!doctype html>
+<!--
+    File: strategies.html
+    Project: TurboRegime
+    Version: 1.39
+    Last Modified: 2026-12-22
+    Description: Generated strategy performance and regime dashboard
+    Change Summary: Restore the website light/dark theme preference.
+    Classification: Public - Copyright Protected
+    Copyright (c) 2026 McAfee Engineering, LLC. All rights reserved.
+    This software and associated content are proprietary.
+    Unauthorized reproduction, modification, or redistribution
+    is prohibited except as permitted by law.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Strategies</title>
 <style>
@@ -60,17 +76,66 @@ small{display:block;color:#9bacbf;font-size:12px;margin:7px 0 1px}
 .tiles div{background:#060d1b;text-align:center;padding:10px 1px;border:1px solid #20293a;border-radius:10px;overflow-wrap:anywhere}
 .tiles span{display:block;font-size:11px;color:#a4b5cb;margin-bottom:6px}strong{font-size:18px}
 @media(max-width:380px){section{padding:13px 10px}.tiles{gap:4px}strong{font-size:16px}}
-</style><header><h1>Strategies</h1></header><main><section class="shared-quotes"><h3>Quotes</h3><div class="tiles quote-grid" style="--quote-columns:4"><div title="Intraday quote · 2026-12-21T15:48:00-05:00"><span>SPY</span><strong>$731.36</strong></div><div title="Intraday quote · 2026-12-21T15:48:00-05:00"><span>SPXL</span><strong>$224.52</strong></div><div title="Intraday quote · 2026-12-21T15:48:00-05:00"><span>QQQ</span><strong>$676.34</strong></div><div title="Intraday quote · 2026-12-21T15:48:00-05:00"><span>SHV</span><strong>$109.87</strong></div></div></section><article><h2>TReg</h2>
+/* Light palette uses the same body.light convention as the website settings.
+   Local previews retain the original dark appearance unless light is saved. */
+body{color-scheme:dark}
+body.light{color-scheme:light;background:#f8fafc;color:#0f172a}
+body.light header{border-color:#cbd5e1}
+body.light header span,body.light h3,body.light p,body.light small,body.light .pair{color:#475569}
+body.light section{background:#fff;border-color:#cbd5e1}
+body.light b,body.light .pair strong{color:#0f172a}
+body.light .tiles div{background:#f1f5f9;border-color:#cbd5e1}
+body.light .tiles span{color:#475569}
+body.light .regime-off{background:linear-gradient(#fef2f2,#fff7f7);border-color:#f0a1a1}
+body.light .regime-off b{color:#b91c1c}
+body.light .regime-turbo{background:linear-gradient(#e0f2fe,#eff6ff);border-color:#93c5fd}
+body.light .regime-turbo b{color:#1d4ed8}
+body.light .regime-normal{background:linear-gradient(#dcfce7,#f0fdf4);border-color:#86efac}
+body.light .regime-normal b{color:#166534}
+body.light .Inactive b{color:#475569}
+body.light .regimes section.pending-regime{background:linear-gradient(#fef3c7,#fffbeb);border-color:#d97706}
+body.light .pending-regime h3,body.light .regimes .pending-regime b,body.light .regimes .pending-regime p{color:#78350f}
+body.light .new-regime-badge,body.light .trigger-row .new-regime-badge,body.light .armed-badge.armed,body.light .trigger-row .armed-badge.armed{color:#78350f;background:#fef3c7;border-color:#d97706}
+body.light .armed-badge.unarmed,body.light .trigger-row .armed-badge.unarmed{color:#334155;background:#e2e8f0;border-color:#94a3b8}
+body.light .trigger-row{border-left-color:#cbd5e1}
+body.light .trigger-row span{color:#475569}
+body.light .trigger-row strong{color:#1d4ed8}
+body.light .regimes.has-projection section:not(.pending-regime){background:#fff;border-color:#cbd5e1}
+body.light .regimes.has-projection section:not(.pending-regime) .regime-heading b{color:#475569}
+body.light .regimes.has-projection .trigger-row{border-left-color:#cbd5e1}
+body.light .regimes .pending-transition-note{color:#92400e}
+</style>
+</head>
+<body>
+<script>
+function applyTheme(theme){
+  document.body.classList.toggle('light',theme==='light');
+}
+function setTheme(theme){
+  const selectedTheme=theme==='light'?'light':'dark';
+  applyTheme(selectedTheme);
+  try{localStorage.setItem('theme',selectedTheme);}catch(error){}
+}
+try{
+  applyTheme(localStorage.getItem('theme'));
+}catch(error){
+  applyTheme('dark');
+}
+window.addEventListener('storage',event=>{
+  if(event.key==='theme'||event.key===null)applyTheme(event.newValue);
+});
+</script>
+<header><h1>Strategies</h1></header><main><section class="shared-quotes"><h3>Quotes</h3><div class="tiles quote-grid" style="--quote-columns:4"><div title="Adjusted close · 2026-12-21"><span>SPY</span><strong>$731.48</strong></div><div title="Adjusted close · 2026-12-21"><span>SPXL</span><strong>$224.63</strong></div><div title="Adjusted close · 2026-12-21"><span>QQQ</span><strong>$677.99</strong></div><div title="Adjusted close · 2026-12-21"><span>SHV</span><strong>$109.88</strong></div></div></section><article><h2>TReg</h2>
 <div class="regimes"><section class="regime-turbo"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>Turbo</b></div><p>Since 2026-12-18</p></div></section></div>
 
-<section><h3>Last Updated</h3><time datetime="2026-12-21T15:48:06-05:00" title="2026-12-21 3:48 PM ET · ID">2026-12-21 3:48 PM ET</time><small></small></section>
-<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+1.68%</strong></div><div><span>Max DD</span><strong>0.00%</strong></div><div><span>Trading Days</span><strong>2</strong></div></div><small>Includes partial session</small></section>
+<section><h3>Last Updated</h3><time datetime="2026-12-22T05:13:12-05:00" title="2026-12-21 · EOD">2026-12-22 5:13 AM ET</time><small></small></section>
+<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+1.73%</strong></div><div><span>Max DD</span><strong>0.00%</strong></div><div><span>Trading Days</span><strong>2</strong></div></div></section>
 <section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>SPXL</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
 </article><article><h2>TReg Lite</h2>
 <div class="regimes"><section class="regime-normal"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>RiskOn</b></div><p>Since 2026-12-15</p></div></section></div>
 
-<section><h3>Last Updated</h3><time datetime="2026-12-21T15:48:15-05:00" title="2026-12-21 3:48 PM ET · ID">2026-12-21 3:48 PM ET</time><small></small></section>
-<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+7.95%</strong></div><div><span>Max DD</span><strong>-0.23%</strong></div><div><span>Trading Days</span><strong>5</strong></div></div><small>Includes partial session</small></section>
+<section><h3>Last Updated</h3><time datetime="2026-12-22T05:13:19-05:00" title="2026-12-21 · EOD">2026-12-22 5:13 AM ET</time><small></small></section>
+<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+8.40%</strong></div><div><span>Max DD</span><strong>0.00%</strong></div><div><span>Trading Days</span><strong>5</strong></div></div></section>
 <section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>QQQ</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
 </article></main>
 <script>
@@ -78,4 +143,6 @@ function age(){document.querySelectorAll('time').forEach(t=>{
 const m=Math.floor((Date.now()-Date.parse(t.dateTime))/60000);
 t.nextElementSibling.textContent=m<0?'Check system clock':m===0?'Updated just now':'Updated '+(m<60?m+'m':Math.floor(m/60)+'h')+' ago';
 })}age();setInterval(age,60000);
-</script></html>
+</script>
+</body>
+</html>
