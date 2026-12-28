@@ -2,10 +2,10 @@
 <!--
     File: strategies.html
     Project: TurboRegime
-    Version: 1.39
-    Last Modified: 2026-12-22
+    Version: 1.40
+    Last Modified: 2026-12-27
     Description: Generated strategy performance and regime dashboard
-    Change Summary: Restore the website light/dark theme preference.
+    Change Summary: Turbo-only estimated exit level card.
     Classification: Public - Copyright Protected
     Copyright (c) 2026 McAfee Engineering, LLC. All rights reserved.
     This software and associated content are proprietary.
@@ -73,6 +73,9 @@ b{display:block;font-size:25px;color:white}p{color:#a0aec2;margin-top:6px}
 small{display:block;color:#9bacbf;font-size:12px;margin:7px 0 1px}
 .pair{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#a4b5cb;padding:5px 0}.pair strong{font-size:14px;color:#eef5ff;text-align:right}.tiles{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}.stats{max-width:262px}
 .allocation{grid-template-columns:repeat(auto-fit,minmax(min(88px,30%),1fr))}
+.tiles.exit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.exit-grid strong{color:#6db4ff;font-variant-numeric:tabular-nums}
+.exit-grid small{font-size:11px;margin:5px 2px 0}
 .tiles div{background:#060d1b;text-align:center;padding:10px 1px;border:1px solid #20293a;border-radius:10px;overflow-wrap:anywhere}
 .tiles span{display:block;font-size:11px;color:#a4b5cb;margin-bottom:6px}strong{font-size:18px}
 @media(max-width:380px){section{padding:13px 10px}.tiles{gap:4px}strong{font-size:16px}}
@@ -86,6 +89,7 @@ body.light section{background:#fff;border-color:#cbd5e1}
 body.light b,body.light .pair strong{color:#0f172a}
 body.light .tiles div{background:#f1f5f9;border-color:#cbd5e1}
 body.light .tiles span{color:#475569}
+body.light .exit-grid strong{color:#1d4ed8}
 body.light .regime-off{background:linear-gradient(#fef2f2,#fff7f7);border-color:#f0a1a1}
 body.light .regime-off b{color:#b91c1c}
 body.light .regime-turbo{background:linear-gradient(#e0f2fe,#eff6ff);border-color:#93c5fd}
@@ -125,24 +129,27 @@ window.addEventListener('storage',event=>{
   if(event.key==='theme'||event.key===null)applyTheme(event.newValue);
 });
 </script>
-<header><h1>Strategies</h1></header><main><section class="shared-quotes"><h3>Quotes</h3><div class="tiles quote-grid" style="--quote-columns:4"><div title="Intraday quote · 2026-12-24T12:45:00-05:00"><span>SPY</span><strong>$739.16</strong></div><div title="Intraday quote · 2026-12-24T12:45:00-05:00"><span>SPXL</span><strong>$231.24</strong></div><div title="Intraday quote · 2026-12-24T12:45:00-05:00"><span>QQQ</span><strong>$680.23</strong></div><div title="Intraday quote · 2026-12-24T12:45:00-05:00"><span>SHV</span><strong>$109.95</strong></div></div></section><article><h2>TReg</h2>
+<header><h1>Strategies</h1></header><main><section class="shared-quotes"><h3>Quotes</h3><div class="tiles quote-grid" style="--quote-columns:4"><div title="Adjusted close · 2026-12-24"><span>SPY</span><strong>$740.23</strong></div><div title="Adjusted close · 2026-12-24"><span>SPXL</span><strong>$232.27</strong></div><div title="Adjusted close · 2026-12-24"><span>QQQ</span><strong>$680.84</strong></div><div title="Adjusted close · 2026-12-24"><span>SHV</span><strong>$109.95</strong></div></div></section><article><h2>TReg</h2>
 <div class="regimes"><section class="regime-turbo"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>Turbo</b></div><p>Since 2026-12-18</p></div></section></div>
 
-<section><h3>Last Updated</h3><time datetime="2026-12-24T12:45:19-05:00" title="2026-12-24 12:44 PM ET · ID">2026-12-24 12:45 PM ET</time><small></small></section>
-<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+4.67%</strong></div><div><span>Max DD</span><strong>-1.18%</strong></div><div><span>Trading Days</span><strong>5</strong></div></div><small>Includes partial session</small></section>
+<section><h3>Last Updated</h3><time datetime="2026-12-28T07:41:15-05:00" title="2026-12-24 · EOD">2026-12-28 7:41 AM ET</time><small></small></section>
+<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+5.19%</strong></div><div><span>Max DD</span><strong>-1.18%</strong></div><div><span>Trading Days</span><strong>5</strong></div></div></section>
 <section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>SPXL</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
+<section class="estimated-exit" title="Estimated end-of-session exit levels; not intraday stop orders."><h3>Estimated Exit Level</h3><div class="tiles exit-grid"><div><span>SPY</span><strong>$734.15</strong><small>-0.82% from last price</small></div><div><span>SPXL</span><strong>$226.55</strong><small>-2.46% from last price</small></div></div></section>
 </article><article><h2>TReg Lite</h2>
 <div class="regimes"><section class="regime-normal"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>RiskOn</b></div><p>Since 2026-12-15</p></div></section></div>
 
-<section><h3>Last Updated</h3><time datetime="2026-12-24T12:45:27-05:00" title="2026-12-24 12:45 PM ET · ID">2026-12-24 12:45 PM ET</time><small></small></section>
-<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+8.76%</strong></div><div><span>Max DD</span><strong>-1.30%</strong></div><div><span>Trading Days</span><strong>8</strong></div></div><small>Includes partial session</small></section>
+<section><h3>Last Updated</h3><time datetime="2026-12-28T07:41:22-05:00" title="2026-12-24 · EOD">2026-12-28 7:41 AM ET</time><small></small></section>
+<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+8.86%</strong></div><div><span>Max DD</span><strong>-1.30%</strong></div><div><span>Trading Days</span><strong>8</strong></div></div></section>
 <section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>QQQ</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
+
 </article><article><h2>Earlybird</h2>
 <div class="regimes"><section class="regime-turbo"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>Turbo</b></div><p>Since 2026-11-23</p></div></section></div>
 
-<section><h3>Last Updated</h3><time datetime="2026-12-24T12:45:35-05:00" title="2026-12-24 12:45 PM ET · ID">2026-12-24 12:45 PM ET</time><small></small></section>
-<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+5.54%</strong></div><div><span>Max DD</span><strong>-20.17%</strong></div><div><span>Trading Days</span><strong>23</strong></div></div><small>Includes partial session</small></section>
+<section><h3>Last Updated</h3><time datetime="2026-12-28T07:41:30-05:00" title="2026-12-24 · EOD">2026-12-28 7:41 AM ET</time><small></small></section>
+<section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+6.01%</strong></div><div><span>Max DD</span><strong>-20.17%</strong></div><div><span>Trading Days</span><strong>23</strong></div></div></section>
 <section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>SPXL</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
+<section class="estimated-exit" title="Estimated end-of-session exit levels; not intraday stop orders."><h3>Estimated Exit Level</h3><div class="tiles exit-grid"><div><span>SPY</span><strong>$734.09</strong><small>-0.83% from last price</small></div><div><span>SPXL</span><strong>$226.49</strong><small>-2.49% from last price</small></div></div></section>
 </article></main>
 <script>
 function age(){document.querySelectorAll('time').forEach(t=>{
