@@ -2,10 +2,10 @@
 <!--
     File: strategies.html
     Project: TurboRegime
-    Version: 1.50
+    Version: 1.51
     Last Modified: 2026-12-29
     Description: Generated strategy performance and regime dashboard
-    Change Summary: Remember and reopen last successfully opened or saved desktop plan.
+    Change Summary: Overview selectors reveal one strategy detail at a time.
     Classification: Public - Copyright Protected
     Copyright (c) 2026 McAfee Engineering, LLC. All rights reserved.
     This software and associated content are proprietary.
@@ -56,11 +56,17 @@ h3{color:#99aabe;font-size:13px;letter-spacing:.2px;margin-bottom:9px}
 .trigger-gap small{margin:1px 0 0;font-size:10px}
 .shared-quotes{grid-column:1/-1;margin-top:16px;margin-bottom:0}
 .strategy-overview{grid-column:1/-1;min-width:0}
-.strategy-overview h3{margin-bottom:8px}
+.overview-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px}
+.overview-heading h3{margin:0}
+.overview-tip{font-size:12px;color:#a0aec2}
+.strategy-detail{grid-column:1/-1;width:100%;max-width:740px;justify-self:center}
+.strategy-detail[hidden]{display:none}
+.strategy-detail h2{margin-top:0}
 .overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,88px),1fr));gap:8px}
 .overview-card{display:flex;flex-direction:column;gap:5px;min-width:0;padding:12px;border:1px solid #30394a;border-radius:10px;background:#0c1423;color:inherit;text-decoration:none;overflow-wrap:anywhere}
 .overview-card:hover{filter:brightness(1.10)}
 .overview-card:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+.overview-card[aria-expanded="true"]{outline:2px solid #7dd3fc;outline-offset:2px}
 .overview-name{font-size:13px;font-weight:600;color:#b1c4d8;line-height:1.25}
 .overview-card b{font-size:18px;line-height:1.2}
 .overview-allocation{display:flex;flex-direction:column;gap:2px;color:#dce6f2;font-size:12px;line-height:1.3}
@@ -134,6 +140,8 @@ body.light .regimes.has-projection section:not(.pending-regime){background:#fff;
 body.light .regimes.has-projection section:not(.pending-regime) .regime-heading b{color:#475569}
 body.light .regimes.has-projection .trigger-row{border-left-color:#cbd5e1}
 body.light .regimes .pending-transition-note{color:#92400e}
+body.light .overview-tip{color:#475569}
+body.light .overview-card[aria-expanded="true"],body.light .overview-card:focus-visible{outline-color:#2563eb}
 body.light .overview-name{color:#475569}
 body.light .overview-allocation{color:#334155}
 body.light .overview-signal{color:#92400e}
@@ -160,24 +168,55 @@ window.addEventListener('storage',event=>{
   if(event.key==='theme'||event.key===null)applyTheme(event.newValue);
 });
 </script>
-<header><div class="dashboard-heading"><h1>Real-Time Strategies Dashboard</h1><div class="report-updated" title="Latest saved strategy run. Individual quote timestamps are shown on hover. TReg: 2026-12-29 5:03 AM ET · 2026-12-28 · EOD | TReg Lite: 2026-12-29 5:03 AM ET · 2026-12-28 · EOD | Earlybird: 2026-12-29 5:03 AM ET · 2026-12-28 · EOD">(updated: <time datetime="2026-12-29T05:03:43-05:00">2026-12-29 5:03 AM ET</time>)</div></div></header><main><section class="shared-quotes"><h3>Quotes</h3><div class="tiles quote-grid" style="--quote-columns:4"><div title="Adjusted close · 2026-12-28 · Change from prior adjusted close: -0.22%"><span>SPY</span><strong>$738.58<i class="quote-direction down" aria-label="down for the session">↓</i></strong><small class="quote-move down">(−$1.65 / −0.22%)</small></div><div title="Adjusted close · 2026-12-28 · Change from prior adjusted close: -0.62%"><span>SPXL</span><strong>$230.83<i class="quote-direction down" aria-label="down for the session">↓</i></strong><small class="quote-move down">(−$1.44 / −0.62%)</small></div><div title="Adjusted close · 2026-12-28 · Change from prior adjusted close: -0.32%"><span>QQQ</span><strong>$678.67<i class="quote-direction down" aria-label="down for the session">↓</i></strong><small class="quote-move down">(−$2.17 / −0.32%)</small></div><div title="Adjusted close · 2026-12-28 · Change from prior adjusted close: +0.02%"><span>SHV</span><strong>$109.97<i class="quote-direction up" aria-label="up for the session">↑</i></strong><small class="quote-move up">(+$0.02 / +0.02%)</small></div></div></section><nav class="strategy-overview" aria-label="Strategy Overview"><h3>Strategy Overview</h3><div class="overview-grid"><a class="overview-card regime-turbo" href="#strategy-1"><span class="overview-name">TReg</span><b>RiskOn++ (Turbo)</b><div class="overview-allocation"><span>100% SPXL</span></div></a><a class="overview-card regime-normal" href="#strategy-2"><span class="overview-name">TReg Lite</span><b>RiskOn</b><div class="overview-allocation"><span>100% QQQ</span></div></a><a class="overview-card regime-turbo" href="#strategy-3"><span class="overview-name">Earlybird</span><b>RiskOn++ (Turbo)</b><div class="overview-allocation"><span>100% SPXL</span></div></a></div></nav><article id="strategy-1"><h2>TReg Strategy</h2>
+<header><div class="dashboard-heading"><h1>Real-Time Strategies Dashboard</h1><div class="report-updated" title="Latest saved strategy run. Individual quote timestamps are shown on hover. TReg: 2026-12-29 5:08 AM ET · 2026-12-28 · EOD | TReg Lite: 2026-12-29 5:08 AM ET · 2026-12-28 · EOD | Earlybird: 2026-12-29 5:08 AM ET · 2026-12-28 · EOD">(updated: <time datetime="2026-12-29T05:08:18-05:00">2026-12-29 5:08 AM ET</time>)</div></div></header><main><section class="shared-quotes"><h3>Quotes</h3><div class="tiles quote-grid" style="--quote-columns:4"><div title="Adjusted close · 2026-12-28 · Change from prior adjusted close: -0.22%"><span>SPY</span><strong>$738.58<i class="quote-direction down" aria-label="down for the session">↓</i></strong><small class="quote-move down">(−$1.65 / −0.22%)</small></div><div title="Adjusted close · 2026-12-28 · Change from prior adjusted close: -0.62%"><span>SPXL</span><strong>$230.83<i class="quote-direction down" aria-label="down for the session">↓</i></strong><small class="quote-move down">(−$1.44 / −0.62%)</small></div><div title="Adjusted close · 2026-12-28 · Change from prior adjusted close: -0.32%"><span>QQQ</span><strong>$678.67<i class="quote-direction down" aria-label="down for the session">↓</i></strong><small class="quote-move down">(−$2.17 / −0.32%)</small></div><div title="Adjusted close · 2026-12-28 · Change from prior adjusted close: +0.02%"><span>SHV</span><strong>$109.97<i class="quote-direction up" aria-label="up for the session">↑</i></strong><small class="quote-move up">(+$0.02 / +0.02%)</small></div></div></section><nav class="strategy-overview" aria-label="Strategy Overview"><div class="overview-heading"><h3>Strategy Overview</h3><span class="overview-tip">Select a strategy to show or hide its details.</span></div><div class="overview-grid"><a class="overview-card regime-turbo" href="#strategy-1"><span class="overview-name">TReg</span><b>RiskOn++ (Turbo)</b><div class="overview-allocation"><span>100% SPXL</span></div></a><a class="overview-card regime-normal" href="#strategy-2"><span class="overview-name">TReg Lite</span><b>RiskOn</b><div class="overview-allocation"><span>100% QQQ</span></div></a><a class="overview-card regime-turbo" href="#strategy-3"><span class="overview-name">Earlybird</span><b>RiskOn++ (Turbo)</b><div class="overview-allocation"><span>100% SPXL</span></div></a></div></nav><article class="strategy-detail" id="strategy-1"><h2>TReg Strategy</h2>
 <div class="regimes"><section class="regime-turbo"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>RiskOn++ (Turbo)</b></div><p>Since 2026-12-18</p></div></section></div>
 
 <section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+4.53%</strong></div><div><span>Max DD</span><strong>-1.18%</strong></div><div><span>Trading Days</span><strong>6</strong></div></div></section>
 <section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>SPXL</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
 <section class="estimated-exit" title="Estimated end-of-session exit levels; not intraday stop orders."><h3>Estimated Exit Level</h3><div class="tiles exit-grid"><div><span>SPY</span><strong>$734.01</strong><small>-0.62% from last price</small></div><div><span>SPXL</span><strong>$226.55</strong><small>-1.86% from last price</small></div></div></section>
-</article><article id="strategy-2"><h2>TReg Lite Strategy</h2>
+</article><article class="strategy-detail" id="strategy-2"><h2>TReg Lite Strategy</h2>
 <div class="regimes"><section class="regime-normal"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>RiskOn</b></div><p>Since 2026-12-15</p></div></section></div>
 
 <section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+8.51%</strong></div><div><span>Max DD</span><strong>-1.30%</strong></div><div><span>Trading Days</span><strong>9</strong></div></div></section>
 <section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>QQQ</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
 
-</article><article id="strategy-3"><h2>Earlybird Strategy</h2>
+</article><article class="strategy-detail" id="strategy-3"><h2>Earlybird Strategy</h2>
 <div class="regimes"><section class="regime-turbo"><div class="regime-main"><h3>Regime</h3><div class="regime-heading"><b>RiskOn++ (Turbo)</b></div><p>Since 2026-11-23</p></div></section></div>
 
 <section><h3>Active Trade</h3><div class="tiles stats"><div><span>Return</span><strong>+5.35%</strong></div><div><span>Max DD</span><strong>-20.17%</strong></div><div><span>Trading Days</span><strong>24</strong></div></div></section>
 <section><h3>Allocation</h3><div class="tiles allocation"><div><span>SPY</span><strong>0%</strong></div><div><span>SPXL</span><strong>100%</strong></div><div><span>SHV</span><strong>0%</strong></div></div></section>
 <section class="estimated-exit" title="Estimated end-of-session exit levels; not intraday stop orders."><h3>Estimated Exit Level</h3><div class="tiles exit-grid"><div><span>SPY</span><strong>$733.95</strong><small>-0.63% from last price</small></div><div><span>SPXL</span><strong>$226.49</strong><small>-1.88% from last price</small></div></div></section>
 </article></main>
+<script>
+(function(){
+  const cards = Array.from(document.querySelectorAll('.overview-card'));
+  const panels = Array.from(document.querySelectorAll('.strategy-detail'));
+  let selected = null;
+  function select(id){
+    selected = id;
+    cards.forEach(card => {
+      const active = card.getAttribute('href') === '#' + id && id !== null;
+      card.setAttribute('aria-expanded', String(active));
+    });
+    panels.forEach(panel => { panel.hidden = panel.id !== id; });
+  }
+  cards.forEach(card => {
+    const id = card.getAttribute('href').slice(1);
+    card.setAttribute('role','button');
+    card.setAttribute('aria-controls',id);
+    card.addEventListener('click', event => {
+      event.preventDefault();
+      select(selected === id ? null : id);
+    });
+    card.addEventListener('keydown', event => {
+      if(event.key === ' ' || event.key === 'Spacebar'){
+        event.preventDefault();
+        card.click();
+      }
+    });
+  });
+  select(null);
+})();
+</script>
 </body>
 </html>
